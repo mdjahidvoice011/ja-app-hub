@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAprogrammer — App Link Hub</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #06050e;
+      --bg-card: #120e24;
+      --bg-card-hover: #191333;
+      --neon-purple: #9d4edd;
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f5d4;
+      --border-glow: rgba(157, 78, 221, 0.42);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #241047 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      animation: rise linear infinite;
+      filter: blur(0.4px);
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(108vh) scale(0.7); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-12vh) scale(1.25); opacity: 0; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(18, 14, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(157, 78, 221, 0.16);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-share {
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(0, 245, 212, 0.55);
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--neon-cyan);
+    }
+
+    .pill-admin {
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 42, 133, 0.55);
+      background: rgba(255, 42, 133, 0.16);
+      color: #ffd6e8;
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.22);
+    }
+
+    .pill-admin.active {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.16);
+      color: var(--neon-cyan);
+    }
+
+    .hero {
+      background: linear-gradient(150deg, rgba(157, 78, 221, 0.24), rgba(18, 14, 36, 0.96));
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(157, 78, 221, 0.16);
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid rgba(255, 42, 133, 0.36);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    /* Simple Admin Panel: App Name + Image + Link */
+    .admin-panel {
+      display: none;
+      background: linear-gradient(160deg, rgba(25, 19, 51, 0.96), rgba(12, 9, 24, 0.98));
+      border: 1px solid var(--neon-cyan);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.18);
+    }
+
+    .admin-panel.open { display: block; }
+
+    .admin-panel h3 {
+      color: var(--neon-cyan);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field {
+      width: 100%;
+      background: #080612;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .field:focus { border-color: var(--neon-cyan); }
+
+    .img-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .img-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--neon-cyan);
+      background: #080612;
+      display: none;
+    }
+
+    .img-preview.show { display: block; }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Apps Section */
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-top h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .badge-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.32);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 15px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .app-card {
+      background: linear-gradient(180deg, var(--bg-card-hover), var(--bg-card));
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 245, 212, 0.55);
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .app-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 0 16px rgba(157, 78, 221, 0.38);
+    }
+
+    .app-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .app-type-line {
+      font-size: 0.8rem;
+      color: var(--neon-cyan);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-link {
+      flex: 1;
+      background: linear-gradient(135deg, #7c3aed, #ff2a85);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: center;
+      display: block;
+    }
+
+    .btn-card-share {
+      background: rgba(0, 245, 212, 0.14);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      color: var(--neon-cyan);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Updates Feed */
+    .chat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .live-pill {
+      color: var(--neon-cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .chat-feed {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chat-item {
+      background: rgba(255, 42, 133, 0.1);
+      border: 1px solid rgba(255, 42, 133, 0.5);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    .chat-sender {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ff77b2;
+      margin-bottom: 3px;
+    }
+
+    .chat-form {
+      display: none;
+      gap: 8px;
+    }
+
+    .chat-form.show { display: flex; }
+
+    .chat-form input {
+      flex: 1;
+      background: #080612;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .visitor-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    /* Modals & Toast */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: grid; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #130f26;
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 0 32px rgba(157, 78, 221, 0.25);
+    }
+
+    .modal-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+    .modal-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .share-opt {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(18, 14, 36, 0.96);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <div class="wrap">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="11" fill="url(#jaGrad)"/>
+          <path d="M11 12H25L15 24H25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="9" r="3" fill="#00f5d4"/>
+          <defs>
+            <linearGradient id="jaGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9d4edd"/>
+              <stop offset="1" stop-color="#ff2a85"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-title">JA APP HUB</div>
+      </div>
+
+      <div class="top-actions">
+        <button class="pill-share" onclick="shareWebsite()">🔗 Share</button>
+        <button class="pill-admin" id="adminLoginBtn" onclick="openAdminModal()">Admin Login</button>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-kicker">Daily Application Link Portal</div>
+      <h1>JA <span>APP</span> HUB</h1>
+      <p>यहाँ सभी Android Applications के ताज़ा लिंक रोज़ अपडेट किए जाते हैं — बिना फ़ाइल अपलोड के सीधा लिंक पाएं।</p>
+      <div class="hero-btns">
+        <a href="#appsArea" class="btn-neon">Explore Apps</a>
+        <button class="btn-outline" onclick="shareWebsite()">📤 Share Website</button>
+      </div>
+    </section>
+
+    <!-- Notice -->
+    <div class="notice-bar">
+      <span>⚡</span>
+      <span>सभी लिस्टेड आइटम Android Applications हैं। रोज़ाना नया लिंक यहाँ अपडेट किया जाता है।</span>
+    </div>
+
+    <!-- Simple Admin Panel: App Name + Image + Link -->
+    <section class="admin-panel" id="adminPanel">
+      <h3>🛠️ Add / Update Application</h3>
+
+      <label class="field-label" for="appNameInput">1. एप्लीकेशन का नाम (App Name)</label>
+      <input class="field" type="text" id="appNameInput" placeholder="जैसे: CapCut Pro या कोई भी ऐप का नाम" />
+
+      <label class="field-label" for="appImageFile">2. एप्लीकेशन की इमेज चुनें (गैलरी से या नीचे Image URL डालें)</label>
+      <input class="field" type="file" id="appImageFile" accept="image/*" onchange="handleImageFile(event)" />
+      <input class="field" type="url" id="appImageUrl" placeholder="या इमेज लिंक पेस्ट करें (https://...)" oninput="previewUrlImage()" />
+
+      <div class="img-preview-row">
+        <img id="imgPreview" class="img-preview" alt="App Logo Preview" />
+        <span id="previewLabel" style="font-size: 0.78rem; color: var(--text-muted);">इमेज प्रीव्यू यहाँ दिखेगा</span>
+      </div>
+
+      <label class="field-label" for="appLinkInput">3. एप्लीकेशन का लिंक (Download Link)</label>
+      <input class="field" type="url" id="appLinkInput" placeholder="https://..." />
+
+      <div class="admin-actions">
+        <button class="btn-neon" onclick="saveNewApp()">Save & Add App</button>
+        <button class="btn-outline" onclick="logoutAdmin()">Admin Logout</button>
+      </div>
+    </section>
+
+    <!-- Applications List -->
+    <section id="appsArea">
+      <div class="section-top">
+        <h2>Applications</h2>
+        <span class="badge-count" id="appCounter">0 Apps</span>
+      </div>
+
+      <input class="search-input" type="text" id="searchBox" placeholder="Search application..." oninput="renderApps()" />
+
+      <div class="cards-stack" id="appsList"></div>
+    </section>
+
+    <!-- Updates & Notices -->
+    <section class="chat-card" id="updatesArea">
+      <div class="chat-top">
+        <h3>Updates & Notices</h3>
+        <span class="live-pill" id="sessionStatus">● View Only • LIVE</span>
+      </div>
+      <div class="chat-feed" id="chatFeed"></div>
+      <form class="chat-form" id="adminNoticeForm" onsubmit="postAdminNotice(event)">
+        <input type="text" id="noticeInput" placeholder="Admin अपडेट या सूचना लिखें..." required />
+        <button class="btn-neon" type="submit">Post</button>
+      </form>
+      <div class="visitor-note" id="visitorNote">
+        🔒 केवल Admin को लॉगिन और नए एप्लीकेशन लिंक जोड़ने की अनुमति है।
+      </div>
+    </section>
+  </div>
+
+  <!-- Password-Only Admin Login Modal -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal-card">
+      <h3>Admin Login</h3>
+      <p class="modal-sub">केवल Admin के लिए — अपना पासवर्ड दर्ज करें।</p>
+      <input class="field" type="password" id="adminPassInput" placeholder="Admin Password दर्ज करें" />
+      <div class="modal-btns">
+        <button class="btn-outline" onclick="closeAdminModal()">Cancel</button>
+        <button class="btn-neon" onclick="loginAdmin()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Share Modal -->
+  <div class="modal-bg" id="shareModal">
+    <div class="modal-card">
+      <h3 id="shareModalTitle">Share Website</h3>
+      <p class="modal-sub" id="shareModalSub">लिंक कॉपी करें या सीधे WhatsApp / Telegram पर शेयर करें:</p>
+      <input class="field" type="text" id="shareLinkBox" readonly />
+      <div class="share-grid">
+        <a class="share-opt" id="waShareBtn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="share-opt" id="tgShareBtn" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-outline" onclick="closeShareModal()">Close</button>
+        <button class="btn-neon" onclick="copyShareLink()">Copy Link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Link Copied!</div>
+
+  <script>
+    // Floating Neon Dots
+    const particleBox = document.getElementById("particles");
+    const neonPalette = ["#9d4edd", "#ff2a85", "#00f5d4", "#4cc9f0"];
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      const size = Math.floor(Math.random() * 6) + 3;
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = Math.random() * 100 + "%";
+      dot.style.background = neonPalette[i % neonPalette.length];
+      dot.style.boxShadow = `0 0 10px ${neonPalette[i % neonPalette.length]}`;
+      dot.style.animationDuration = (Math.random() * 9 + 8) + "s";
+      dot.style.animationDelay = (Math.random() * 7) + "s";
+      particleBox.appendChild(dot);
+    }
+
+    if (window.gsap) {
+      gsap.from(".topbar, .hero, .notice-bar", {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: "power2.out"
+      });
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toastBox");
+      t.textContent = text;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    // Share Website or Specific App Card
+    async function triggerShare(title, text, url) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      document.getElementById("shareModalTitle").textContent = title;
+      document.getElementById("shareLinkBox").value = url;
+      const encodedMsg = encodeURIComponent(text + "\n" + url);
+      document.getElementById("waShareBtn").href = "https://wa.me/?text=" + encodedMsg;
+      document.getElementById("tgShareBtn").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    function shareWebsite() {
+      const siteUrl = window.location.href.split("#")[0];
+      triggerShare(
+        "JA APP HUB — Daily Application Link Portal",
+        "यहाँ सभी Android Applications के ताज़ा लिंक देखें:",
+        siteUrl
+      );
+    }
+
+    function shareAppCard(appName) {
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = baseUrl + "?app=" + encodeURIComponent(appName);
+      triggerShare(
+        appName + " — JA APP HUB",
+        appName + " Android Application का ताज़ा लिंक यहाँ देखें:",
+        shareUrl
+      );
+    }
+
+    function closeShareModal() {
+      document.getElementById("shareModal").classList.remove("open");
+    }
+
+    async function copyShareLink() {
+      const box = document.getElementById("shareLinkBox");
+      box.select();
+      try {
+        await navigator.clipboard.writeText(box.value);
+      } catch (e) {
+        document.execCommand("copy");
+      }
+      showToast("✓ लिंक कॉपी हो गया! अब कहीं भी शेयर करें");
+      closeShareModal();
+    }
+
+    // Default Apps (Only Name + Image + Link)
+    const initialApps = [
+      {
+        id: "app-1",
+        name: "CapCut Pro",
+        image: "",
+        url: "https://t.me/JAprogrammer"
+      },
+      {
+        id: "app-2",
+        name: "MX Stream HD",
+        image: "",
+        url: "https://t.me/jahidvioce"
+      }
+    ];
+
+    let apps = JSON.parse(localStorage.getItem("ja_simple_apps")) || initialApps;
+    let uploadedImageData = "";
+
+    const ADMIN_PASS = "1to@dZa8";
+    let isAdminLoggedIn = false;
+
+    let adminNotices = JSON.parse(localStorage.getItem("ja_hub_notices")) || [
+      { sender: "ADMIN", text: "सभी एप्लीकेशन लिंक्स रोज़ यहाँ अपडेट किए जाते हैं।" }
+    ];
+
+    function refreshAdminUI() {
+      const adminBtn = document.getElementById("adminLoginBtn");
+      const adminPanel = document.getElementById("adminPanel");
+      const statusText = document.getElementById("sessionStatus");
+      const noticeForm = document.getElementById("adminNoticeForm");
+      const visitorNote = document.getElementById("visitorNote");
+
+      if (isAdminLoggedIn) {
+        adminBtn.textContent = "Admin Active";
+        adminBtn.classList.add("active");
+        adminPanel.classList.add("open");
+        statusText.textContent = "● ADMIN MODE • ACTIVE";
+        noticeForm.classList.add("show");
+        visitorNote.style.display = "none";
+      } else {
+        adminBtn.textContent = "Admin Login";
+        adminBtn.classList.remove("active");
+        adminPanel.classList.remove("open");
+        statusText.textContent = "● View Only • LIVE";
+        noticeForm.classList.remove("show");
+        visitorNote.style.display = "block";
+      }
+      renderApps();
+    }
+
+    function handleImageFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedImageData = e.target.result;
+        const prev = document.getElementById("imgPreview");
+        prev.src = uploadedImageData;
+        prev.classList.add("show");
+        document.getElementById("previewLabel").textContent = "इमेज चुनी गई ✓";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewUrlImage() {
+      const urlVal = document.getElementById("appImageUrl").value.trim();
+      const prev = document.getElementById("imgPreview");
+      if (urlVal) {
+        prev.src = urlVal;
+        prev.classList.add("show");
+        document.getElementById("previewLabel").textContent = "इमेज URL प्रीव्यू ✓";
+      } else if (!uploadedImageData) {
+        prev.classList.remove("show");
+        document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
+      }
+    }
+
+    function saveNewApp() {
+      if (!isAdminLoggedIn) {
+        alert("पहले Admin Login करें।");
+        return;
+      }
+
+      const nameVal = document.getElementById("appNameInput").value.trim();
+      const urlImageVal = document.getElementById("appImageUrl").value.trim();
+      const linkVal = document.getElementById("appLinkInput").value.trim();
+
+      if (!nameVal) {
+        alert("कृपया एप्लीकेशन का नाम लिखें।");
+        return;
+      }
+      if (!linkVal) {
+        alert("कृपया एप्लीकेशन का लिंक डालें।");
+        return;
+      }
+
+      const finalImage = uploadedImageData || urlImageVal || "";
+
+      const existingIndex = apps.findIndex(a => a.name.toLowerCase() === nameVal.toLowerCase());
+      if (existingIndex !== -1) {
+        apps[existingIndex] = {
+          ...apps[existingIndex],
+          name: nameVal,
+          image: finalImage || apps[existingIndex].image,
+          url: linkVal
+        };
+      } else {
+        apps.unshift({
+          id: "app-" + Date.now(),
+          name: nameVal,
+          image: finalImage,
+          url: linkVal
+        });
+      }
+
+      localStorage.setItem("ja_simple_apps", JSON.stringify(apps));
+
+      document.getElementById("appNameInput").value = "";
+      document.getElementById("appImageFile").value = "";
+      document.getElementById("appImageUrl").value = "";
+      document.getElementById("appLinkInput").value = "";
+      uploadedImageData = "";
+      document.getElementById("imgPreview").classList.remove("show");
+      document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
+
+      renderApps();
+      showToast("✓ एप्लीकेशन और लिंक सेव हो गया!");
+    }
+
+    function deleteApp(id) {
+      if (!isAdminLoggedIn) return;
+      apps = apps.filter(a => a.id !== id);
+      localStorage.setItem("ja_simple_apps", JSON.stringify(apps));
+      renderApps();
+    }
+
+    function renderApps() {
+      const query = document.getElementById("searchBox").value.toLowerCase().trim();
+      const filtered = apps.filter(item => item.name.toLowerCase().includes(query));
+
+      document.getElementById("appCounter").textContent = filtered.length + " Apps";
+      const container = document.getElementById("appsList");
+
+      container.innerHTML = filtered.map(app => {
+        const iconHtml = app.image
+          ? `<img src="${app.image}" alt="${app.name}" />`
+          : `${app.name.slice(0, 2).toUpperCase()}`;
+
+        const deleteBtnHtml = isAdminLoggedIn
+          ? `<button class="btn-del" onclick="deleteApp('${app.id}')">Delete</button>`
+          : "";
+
+        return `
+          <article class="app-card">
+            <div class="app-head">
+              <div class="app-logo">${iconHtml}</div>
+              <div>
+                <div class="app-name">${app.name}</div>
+                <div class="app-type-line">📱 Android Application</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="btn-link" href="${app.url}" target="_blank" rel="noopener noreferrer">↗ Get App Link</a>
+              <button class="btn-card-share" onclick="shareAppCard('${app.name.replace(/'/g, "\'")}')">Share</button>
+              ${deleteBtnHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openAdminModal() {
+      if (isAdminLoggedIn) {
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (pass === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        closeAdminModal();
+        refreshAdminUI();
+        document.getElementById("adminPassInput").value = "";
+        showToast("✓ Admin Login सफल!");
+      } else {
+        alert("गलत पासवर्ड!");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      refreshAdminUI();
+    }
+
+    function renderNotices() {
+      const box = document.getElementById("chatFeed");
+      box.innerHTML = adminNotices.map(m => `
+        <div class="chat-item">
+          <div class="chat-sender">${m.sender}</div>
+          <div>${m.text}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function postAdminNotice(e) {
+      e.preventDefault();
+      if (!isAdminLoggedIn) return;
+      const input = document.getElementById("noticeInput");
+      const msgText = input.value.trim();
+      if (!msgText) return;
+
+      adminNotices.push({ sender: "ADMIN", text: msgText });
+      localStorage.setItem("ja_hub_notices", JSON.stringify(adminNotices));
+      input.value = "";
+      renderNotices();
+    }
+
+    // Auto-filter if someone opens a shared ?app=Name link
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedAppQuery = urlParams.get("app");
+    if (sharedAppQuery) {
+      document.getElementById("searchBox").value = sharedAppQuery;
+    }
+
+    refreshAdminUI();
+    renderNotices();
+  </script>
+</body>
+</html>

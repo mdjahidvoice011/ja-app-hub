@@ -605,7 +605,7 @@
 
     <!-- Simple Admin Panel: App Name + Image + Link -->
     <section class="admin-panel" id="adminPanel">
-      <h3>🛠️ Add / Update Application</h3>
+      <h3>🛠️ Add / Update Application (Live Cloud Sync)</h3>
 
       <label class="field-label" for="appNameInput">1. एप्लीकेशन का नाम (App Name)</label>
       <input class="field" type="text" id="appNameInput" placeholder="जैसे: CapCut Pro या कोई भी ऐप का नाम" />
@@ -623,7 +623,7 @@
       <input class="field" type="url" id="appLinkInput" placeholder="https://..." />
 
       <div class="admin-actions">
-        <button class="btn-neon" onclick="saveNewApp()">Save & Add App</button>
+        <button class="btn-neon" id="saveAppBtn" onclick="saveNewApp()">Save & Publish Live</button>
         <button class="btn-outline" onclick="logoutAdmin()">Admin Logout</button>
       </div>
     </section>
@@ -632,7 +632,7 @@
     <section id="appsArea">
       <div class="section-top">
         <h2>Applications</h2>
-        <span class="badge-count" id="appCounter">0 Apps</span>
+        <span class="badge-count" id="appCounter">Loading...</span>
       </div>
 
       <input class="search-input" type="text" id="searchBox" placeholder="Search application..." oninput="renderApps()" />
@@ -644,7 +644,7 @@
     <section class="chat-card" id="updatesArea">
       <div class="chat-top">
         <h3>Updates & Notices</h3>
-        <span class="live-pill" id="sessionStatus">● View Only • LIVE</span>
+        <span class="live-pill" id="sessionStatus">● Connecting...</span>
       </div>
       <div class="chat-feed" id="chatFeed"></div>
       <form class="chat-form" id="adminNoticeForm" onsubmit="postAdminNotice(event)">
@@ -689,7 +689,26 @@
 
   <div class="toast" id="toastBox">Link Copied!</div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAK_pbqMEzVRLQzgo36lIYd46Q96aS2GqU",
+      authDomain: "ja-app-hub.firebaseapp.com",
+      databaseURL: "https://ja-app-hub-default-rtdb.firebaseio.com",
+      projectId: "ja-app-hub",
+      storageBucket: "ja-app-hub.firebasestorage.app",
+      messagingSenderId: "777846529273",
+      appId: "1:777846529273:web:abc3ac3477ea1dd734d628",
+      measurementId: "G-QDS02SMKWE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const appsRef = ref(db, "apps");
+    const noticesRef = ref(db, "notices");
+
     // Floating Neon Dots
     const particleBox = document.getElementById("particles");
     const neonPalette = ["#9d4edd", "#ff2a85", "#00f5d4", "#4cc9f0"];
@@ -721,7 +740,7 @@
       const t = document.getElementById("toastBox");
       t.textContent = text;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     // Share Website or Specific App Card
@@ -742,16 +761,16 @@
       document.getElementById("shareModal").classList.add("open");
     }
 
-    function shareWebsite() {
+    window.shareWebsite = function() {
       const siteUrl = window.location.href.split("#")[0];
       triggerShare(
         "JA APP HUB — Daily Application Link Portal",
         "यहाँ सभी Android Applications के ताज़ा लिंक देखें:",
         siteUrl
       );
-    }
+    };
 
-    function shareAppCard(appName) {
+    window.shareAppCard = function(appName) {
       const baseUrl = window.location.href.split("#")[0];
       const shareUrl = baseUrl + "?app=" + encodeURIComponent(appName);
       triggerShare(
@@ -759,13 +778,13 @@
         appName + " Android Application का ताज़ा लिंक यहाँ देखें:",
         shareUrl
       );
-    }
+    };
 
-    function closeShareModal() {
+    window.closeShareModal = function() {
       document.getElementById("shareModal").classList.remove("open");
-    }
+    };
 
-    async function copyShareLink() {
+    window.copyShareLink = async function() {
       const box = document.getElementById("shareLinkBox");
       box.select();
       try {
@@ -774,39 +793,83 @@
         document.execCommand("copy");
       }
       showToast("✓ लिंक कॉपी हो गया! अब कहीं भी शेयर करें");
-      closeShareModal();
-    }
+      window.closeShareModal();
+    };
 
-    // Default Apps (Only Name + Image + Link)
-    const initialApps = [
+    const defaultApps = [
       {
         id: "app-1",
         name: "CapCut Pro",
         image: "",
-        url: "https://t.me/JAprogrammer"
+        url: "https://t.me/JAprogrammer",
+        createdAt: 1
       },
       {
         id: "app-2",
         name: "MX Stream HD",
         image: "",
-        url: "https://t.me/jahidvioce"
+        url: "https://t.me/jahidvioce",
+        createdAt: 2
       }
     ];
 
-    let apps = JSON.parse(localStorage.getItem("ja_simple_apps")) || initialApps;
+    let apps = [];
     let uploadedImageData = "";
+    let isFirebaseConnected = false;
 
     const ADMIN_PASS = "1to@dZa8";
     let isAdminLoggedIn = false;
 
-    let adminNotices = JSON.parse(localStorage.getItem("ja_hub_notices")) || [
+    let adminNotices = [
       { sender: "ADMIN", text: "सभी एप्लीकेशन लिंक्स रोज़ यहाँ अपडेट किए जाते हैं।" }
     ];
+
+    // Real-time listener for Apps from Firebase
+    onValue(appsRef, (snapshot) => {
+      isFirebaseConnected = true;
+      const data = snapshot.val();
+      if (data) {
+        apps = Object.keys(data).map(key => ({
+          id: key,
+          ...data[key]
+        })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } else {
+        // Seed initial default apps once if DB is completely empty
+        defaultApps.forEach(item => {
+          set(ref(db, "apps/" + item.id), item);
+        });
+        apps = [...defaultApps];
+      }
+      refreshStatusText();
+      window.renderApps();
+    }, (error) => {
+      console.error("Firebase read error:", error);
+      document.getElementById("sessionStatus").textContent = "● Offline / Rules Check";
+      apps = [...defaultApps];
+      window.renderApps();
+    });
+
+    // Real-time listener for Notices from Firebase
+    onValue(noticesRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        adminNotices = Object.values(data);
+      }
+      renderNotices();
+    });
+
+    function refreshStatusText() {
+      const statusText = document.getElementById("sessionStatus");
+      if (isAdminLoggedIn) {
+        statusText.textContent = "● ADMIN MODE • LIVE SYNC";
+      } else {
+        statusText.textContent = isFirebaseConnected ? "● LIVE CLOUD • ONLINE" : "● View Only • LIVE";
+      }
+    }
 
     function refreshAdminUI() {
       const adminBtn = document.getElementById("adminLoginBtn");
       const adminPanel = document.getElementById("adminPanel");
-      const statusText = document.getElementById("sessionStatus");
       const noticeForm = document.getElementById("adminNoticeForm");
       const visitorNote = document.getElementById("visitorNote");
 
@@ -814,35 +877,55 @@
         adminBtn.textContent = "Admin Active";
         adminBtn.classList.add("active");
         adminPanel.classList.add("open");
-        statusText.textContent = "● ADMIN MODE • ACTIVE";
         noticeForm.classList.add("show");
         visitorNote.style.display = "none";
       } else {
         adminBtn.textContent = "Admin Login";
         adminBtn.classList.remove("active");
         adminPanel.classList.remove("open");
-        statusText.textContent = "● View Only • LIVE";
         noticeForm.classList.remove("show");
         visitorNote.style.display = "block";
       }
-      renderApps();
+      refreshStatusText();
+      window.renderApps();
     }
 
-    function handleImageFile(event) {
+    // Compress gallery image slightly so Firebase Realtime Database accepts it fast
+    window.handleImageFile = function(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        uploadedImageData = e.target.result;
-        const prev = document.getElementById("imgPreview");
-        prev.src = uploadedImageData;
-        prev.classList.add("show");
-        document.getElementById("previewLabel").textContent = "इमेज चुनी गई ✓";
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxSize = 180;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          uploadedImageData = canvas.toDataURL("image/webp", 0.82);
+
+          const prev = document.getElementById("imgPreview");
+          prev.src = uploadedImageData;
+          prev.classList.add("show");
+          document.getElementById("previewLabel").textContent = "इमेज तैयार है ✓";
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    }
+    };
 
-    function previewUrlImage() {
+    window.previewUrlImage = function() {
       const urlVal = document.getElementById("appImageUrl").value.trim();
       const prev = document.getElementById("imgPreview");
       if (urlVal) {
@@ -853,9 +936,9 @@
         prev.classList.remove("show");
         document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
       }
-    }
+    };
 
-    function saveNewApp() {
+    window.saveNewApp = async function() {
       if (!isAdminLoggedIn) {
         alert("पहले Admin Login करें।");
         return;
@@ -874,61 +957,72 @@
         return;
       }
 
-      const finalImage = uploadedImageData || urlImageVal || "";
+      const saveBtn = document.getElementById("saveAppBtn");
+      saveBtn.textContent = "Publishing...";
+      saveBtn.disabled = true;
 
-      const existingIndex = apps.findIndex(a => a.name.toLowerCase() === nameVal.toLowerCase());
-      if (existingIndex !== -1) {
-        apps[existingIndex] = {
-          ...apps[existingIndex],
-          name: nameVal,
-          image: finalImage || apps[existingIndex].image,
-          url: linkVal
-        };
-      } else {
-        apps.unshift({
-          id: "app-" + Date.now(),
+      try {
+        const existingApp = apps.find(a => a.name.toLowerCase() === nameVal.toLowerCase());
+        const targetId = existingApp ? existingApp.id : ("app-" + Date.now());
+        const finalImage = uploadedImageData || urlImageVal || (existingApp ? existingApp.image : "") || "";
+
+        await set(ref(db, "apps/" + targetId), {
+          id: targetId,
           name: nameVal,
           image: finalImage,
-          url: linkVal
+          url: linkVal,
+          createdAt: Date.now()
         });
+
+        document.getElementById("appNameInput").value = "";
+        document.getElementById("appImageFile").value = "";
+        document.getElementById("appImageUrl").value = "";
+        document.getElementById("appLinkInput").value = "";
+        uploadedImageData = "";
+        document.getElementById("imgPreview").classList.remove("show");
+        document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
+
+        showToast("✓ लाइव हो गया! अब सबके मोबाइल पर दिखेगा");
+      } catch (err) {
+        alert("Firebase में सेव नहीं हो पाया। कृपया Realtime Database के Rules में read/write true चेक करें। Error: " + err.message);
+      } finally {
+        saveBtn.textContent = "Save & Publish Live";
+        saveBtn.disabled = false;
       }
+    };
 
-      localStorage.setItem("ja_simple_apps", JSON.stringify(apps));
-
-      document.getElementById("appNameInput").value = "";
-      document.getElementById("appImageFile").value = "";
-      document.getElementById("appImageUrl").value = "";
-      document.getElementById("appLinkInput").value = "";
-      uploadedImageData = "";
-      document.getElementById("imgPreview").classList.remove("show");
-      document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
-
-      renderApps();
-      showToast("✓ एप्लीकेशन और लिंक सेव हो गया!");
-    }
-
-    function deleteApp(id) {
+    window.deleteApp = async function(id) {
       if (!isAdminLoggedIn) return;
-      apps = apps.filter(a => a.id !== id);
-      localStorage.setItem("ja_simple_apps", JSON.stringify(apps));
-      renderApps();
-    }
+      try {
+        await remove(ref(db, "apps/" + id));
+        showToast("✓ ऐप हटा दिया गया");
+      } catch (err) {
+        alert("Delete error: " + err.message);
+      }
+    };
 
-    function renderApps() {
+    window.renderApps = function() {
       const query = document.getElementById("searchBox").value.toLowerCase().trim();
-      const filtered = apps.filter(item => item.name.toLowerCase().includes(query));
+      const filtered = apps.filter(item => (item.name || "").toLowerCase().includes(query));
 
       document.getElementById("appCounter").textContent = filtered.length + " Apps";
       const container = document.getElementById("appsList");
 
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="visitor-note" style="text-align:center;">कोई एप्लीकेशन नहीं मिली।</div>`;
+        return;
+      }
+
       container.innerHTML = filtered.map(app => {
         const iconHtml = app.image
           ? `<img src="${app.image}" alt="${app.name}" />`
-          : `${app.name.slice(0, 2).toUpperCase()}`;
+          : `${(app.name || "JA").slice(0, 2).toUpperCase()}`;
 
         const deleteBtnHtml = isAdminLoggedIn
           ? `<button class="btn-del" onclick="deleteApp('${app.id}')">Delete</button>`
           : "";
+
+        const safeName = (app.name || "").replace(/'/g, "\'");
 
         return `
           <article class="app-card">
@@ -941,67 +1035,70 @@
             </div>
             <div class="card-actions">
               <a class="btn-link" href="${app.url}" target="_blank" rel="noopener noreferrer">↗ Get App Link</a>
-              <button class="btn-card-share" onclick="shareAppCard('${app.name.replace(/'/g, "\'")}')">Share</button>
+              <button class="btn-card-share" onclick="shareAppCard('${safeName}')">Share</button>
               ${deleteBtnHtml}
             </div>
           </article>
         `;
       }).join("");
-    }
+    };
 
-    function openAdminModal() {
+    window.openAdminModal = function() {
       if (isAdminLoggedIn) {
         document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
         return;
       }
       document.getElementById("adminModal").classList.add("open");
-    }
+    };
 
-    function closeAdminModal() {
+    window.closeAdminModal = function() {
       document.getElementById("adminModal").classList.remove("open");
-    }
+    };
 
-    function loginAdmin() {
+    window.loginAdmin = function() {
       const pass = document.getElementById("adminPassInput").value.trim();
       if (pass === ADMIN_PASS) {
         isAdminLoggedIn = true;
-        closeAdminModal();
+        window.closeAdminModal();
         refreshAdminUI();
         document.getElementById("adminPassInput").value = "";
         showToast("✓ Admin Login सफल!");
       } else {
         alert("गलत पासवर्ड!");
       }
-    }
+    };
 
-    function logoutAdmin() {
+    window.logoutAdmin = function() {
       isAdminLoggedIn = false;
       refreshAdminUI();
-    }
+    };
 
     function renderNotices() {
       const box = document.getElementById("chatFeed");
       box.innerHTML = adminNotices.map(m => `
         <div class="chat-item">
-          <div class="chat-sender">${m.sender}</div>
+          <div class="chat-sender">${m.sender || "ADMIN"}</div>
           <div>${m.text}</div>
         </div>
       `).join("");
       box.scrollTop = box.scrollHeight;
     }
 
-    function postAdminNotice(e) {
+    window.postAdminNotice = async function(e) {
       e.preventDefault();
       if (!isAdminLoggedIn) return;
       const input = document.getElementById("noticeInput");
       const msgText = input.value.trim();
       if (!msgText) return;
 
-      adminNotices.push({ sender: "ADMIN", text: msgText });
-      localStorage.setItem("ja_hub_notices", JSON.stringify(adminNotices));
-      input.value = "";
-      renderNotices();
-    }
+      try {
+        await push(noticesRef, { sender: "ADMIN", text: msgText, createdAt: Date.now() });
+        input.value = "";
+        showToast("✓ नोटिस लाइव पोस्ट हो गया");
+      } catch (err) {
+        alert("Notice error: " + err.message);
+      }
+    };
 
     // Auto-filter if someone opens a shared ?app=Name link
     const urlParams = new URLSearchParams(window.location.search);

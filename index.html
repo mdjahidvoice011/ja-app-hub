@@ -205,12 +205,33 @@
       text-decoration: none;
       cursor: pointer;
       box-shadow: 0 0 18px rgba(255, 42, 133, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-neon:disabled {
       opacity: 0.55;
       cursor: not-allowed;
       box-shadow: none;
+    }
+
+    .btn-apk-hero {
+      background: linear-gradient(135deg, #00c9a7, #0081cf);
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-outline {
@@ -223,6 +244,48 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+    }
+
+    /* Official App Download Banner Card */
+    .official-apk-card {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(157, 78, 221, 0.2));
+      border: 1px solid rgba(0, 245, 212, 0.5);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.12);
+    }
+
+    .official-apk-info h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      margin-bottom: 3px;
+    }
+
+    .official-apk-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .btn-download-official {
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #06050e;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
     }
 
     .notice-bar {
@@ -253,6 +316,12 @@
       color: var(--neon-cyan);
       font-size: 1rem;
       margin-bottom: 12px;
+    }
+
+    .admin-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 16px 0;
     }
 
     .field-label {
@@ -667,11 +736,21 @@
     <section class="hero">
       <div class="hero-kicker">Daily Application Link Portal</div>
       <h1>JA <span>APP</span> HUB</h1>
-      <p>यहाँ सभी Android Applications के ताज़ा लिंक रोज़ अपडेट किए जाते हैं — बिना फ़ाइल अपलोड के सीधा लिंक पाएं।</p>
+      <p>यहाँ सभी Android Applications के ताज़ा लिंक रोज़ अपडेट किए जाते हैं — वेबसाइट चलाएं या सीधा हमारा Android App डाउनलोड करें।</p>
       <div class="hero-btns">
         <a href="#appsArea" class="btn-neon">Explore Apps</a>
+        <a id="heroApkDownloadBtn" class="btn-apk-hero" href="./JA-App-Hub.apk" download="JA-App-Hub.apk" onclick="handleOfficialApkClick(event)">⬇ Download Official App</a>
         <button class="btn-outline" onclick="shareWebsite()">📤 Share Website</button>
       </div>
+    </section>
+
+    <!-- Official JA App Hub Android APK Download Card -->
+    <section class="official-apk-card">
+      <div class="official-apk-info">
+        <h4>📱 JA App Hub — Official Android App</h4>
+        <p id="officialApkDesc">अपने फ़ोन में JA App Hub ऐप इंस्टॉल करें और सभी लाइव ऐप्स सीधे ऐप में चलाएं।</p>
+      </div>
+      <a id="cardApkDownloadBtn" class="btn-download-official" href="./JA-App-Hub.apk" download="JA-App-Hub.apk" onclick="handleOfficialApkClick(event)">⬇ Download APK</a>
     </section>
 
     <div class="notice-bar">
@@ -700,6 +779,15 @@
       <div class="admin-actions">
         <button class="btn-neon" id="saveAppBtn" onclick="saveNewApp()">Save & Publish Live</button>
         <button class="btn-outline" onclick="logoutAdmin()">Admin Logout</button>
+      </div>
+
+      <div class="admin-divider"></div>
+
+      <h3>📲 Official JA App Hub APK Link Settings</h3>
+      <label class="field-label" for="officialApkUrlInput">अपनी खुद की ऐप का APK लिंक (GitHub पर रखा ./JA-App-Hub.apk या कोई भी सीधा APK लिंक)</label>
+      <input class="field" type="text" id="officialApkUrlInput" placeholder="./JA-App-Hub.apk या https://..." />
+      <div class="admin-actions">
+        <button class="btn-apk-hero" id="saveOfficialApkBtn" onclick="saveOfficialApkUrl()">Update Official App Link</button>
       </div>
     </section>
 
@@ -810,6 +898,10 @@
     const db = getDatabase(app);
     const appsRef = ref(db, "apps");
     const noticesRef = ref(db, "notices");
+    const settingsRef = ref(db, "settings/officialApkUrl");
+
+    // Default Official APK path inside GitHub Pages repository
+    let officialApkUrl = "./JA-App-Hub.apk";
 
     const particleBox = document.getElementById("particles");
     const neonPalette = ["#9d4edd", "#ff2a85", "#00f5d4", "#4cc9f0"];
@@ -828,11 +920,11 @@
     }
 
     if (window.gsap) {
-      gsap.from(".topbar, .hero, .notice-bar", {
+      gsap.from(".topbar, .hero, .official-apk-card, .notice-bar", {
         y: 18,
         opacity: 0,
         duration: 0.65,
-        stagger: 0.1,
+        stagger: 0.08,
         ease: "power2.out"
       });
     }
@@ -843,6 +935,53 @@
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2600);
     }
+
+    function applyOfficialApkUrl(url) {
+      officialApkUrl = url || "./JA-App-Hub.apk";
+      const heroBtn = document.getElementById("heroApkDownloadBtn");
+      const cardBtn = document.getElementById("cardApkDownloadBtn");
+      const adminInput = document.getElementById("officialApkUrlInput");
+
+      if (heroBtn) heroBtn.href = officialApkUrl;
+      if (cardBtn) cardBtn.href = officialApkUrl;
+      if (adminInput && !adminInput.value) adminInput.value = officialApkUrl;
+    }
+
+    onValue(settingsRef, (snapshot) => {
+      const val = snapshot.val();
+      if (val && typeof val === "string" && val.trim() !== "") {
+        applyOfficialApkUrl(val.trim());
+      } else {
+        applyOfficialApkUrl("./JA-App-Hub.apk");
+      }
+    });
+
+    window.handleOfficialApkClick = function(e) {
+      showToast("⬇ JA App Hub APK डाउनलोड शुरू हो रहा है...");
+    };
+
+    window.saveOfficialApkUrl = async function() {
+      if (!isAdminLoggedIn) return;
+      const input = document.getElementById("officialApkUrlInput");
+      const newUrl = input.value.trim();
+      if (!newUrl) {
+        alert("कृपया APK फ़ाइल का नाम (जैसे ./JA-App-Hub.apk) या पूरा लिंक डालें।");
+        return;
+      }
+      const btn = document.getElementById("saveOfficialApkBtn");
+      btn.textContent = "Updating...";
+      btn.disabled = true;
+      try {
+        await set(settingsRef, newUrl);
+        applyOfficialApkUrl(newUrl);
+        showToast("✓ Official App डाउनलोड लिंक अपडेट हो गया!");
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        btn.textContent = "Update Official App Link";
+        btn.disabled = false;
+      }
+    };
 
     // Secret 5-Tap Logo Unlock for Admin Login
     let logoTapCount = 0;
@@ -955,7 +1094,7 @@
       const siteUrl = window.location.href.split("#")[0];
       triggerShare(
         "JA APP HUB — Daily Application Link Portal",
-        "यहाँ सभी Android Applications के ताज़ा लिंक देखें:",
+        "यहाँ सभी Android Applications के ताज़ा लिंक देखें और हमारा ऑफिशियल ऐप डाउनलोड करें:",
         siteUrl
       );
     };
@@ -1066,6 +1205,7 @@
         adminPanel.classList.add("open");
         noticeForm.classList.add("show");
         visitorNote.style.display = "none";
+        document.getElementById("officialApkUrlInput").value = officialApkUrl;
       } else {
         adminBtn.textContent = "Admin Login";
         adminBtn.classList.remove("active");
@@ -1298,6 +1438,7 @@
       document.getElementById("searchBox").value = sharedAppQuery;
     }
 
+    applyOfficialApkUrl("./JA-App-Hub.apk");
     refreshAdminUI();
     renderNotices();
   </script>

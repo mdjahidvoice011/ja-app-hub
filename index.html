@@ -83,6 +83,21 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-logo-tap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      transition: transform 0.12s ease;
+    }
+
+    .brand-logo-tap:active {
+      transform: scale(0.92);
     }
 
     .brand-title {
@@ -112,6 +127,7 @@
     }
 
     .pill-admin {
+      display: none;
       border-radius: 999px;
       padding: 7px 13px;
       font-size: 0.78rem;
@@ -123,7 +139,12 @@
       box-shadow: 0 0 14px rgba(255, 42, 133, 0.22);
     }
 
+    .pill-admin.unlocked {
+      display: inline-block;
+    }
+
     .pill-admin.active {
+      display: inline-block;
       border-color: var(--neon-cyan);
       background: rgba(0, 245, 212, 0.16);
       color: var(--neon-cyan);
@@ -186,6 +207,12 @@
       box-shadow: 0 0 18px rgba(255, 42, 133, 0.35);
     }
 
+    .btn-neon:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
     .btn-outline {
       background: rgba(255, 255, 255, 0.05);
       color: var(--text-main);
@@ -210,7 +237,6 @@
       margin-bottom: 16px;
     }
 
-    /* Simple Admin Panel: App Name + Image + Link */
     .admin-panel {
       display: none;
       background: linear-gradient(160deg, rgba(25, 19, 51, 0.96), rgba(12, 9, 24, 0.98));
@@ -276,7 +302,6 @@
       flex-wrap: wrap;
     }
 
-    /* Apps Section */
     .section-top {
       display: flex;
       justify-content: space-between;
@@ -383,13 +408,13 @@
       flex: 1;
       background: linear-gradient(135deg, #7c3aed, #ff2a85);
       color: #fff;
-      text-decoration: none;
+      border: none;
       border-radius: 13px;
       padding: 11px;
       font-size: 0.9rem;
       font-weight: 800;
       text-align: center;
-      display: block;
+      cursor: pointer;
     }
 
     .btn-card-share {
@@ -414,7 +439,6 @@
       cursor: pointer;
     }
 
-    /* Updates Feed */
     .chat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-glow);
@@ -487,11 +511,10 @@
       padding: 9px 12px;
     }
 
-    /* Modals & Toast */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       place-items: center;
       padding: 16px;
@@ -502,7 +525,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: #130f26;
       border: 1px solid var(--border-glow);
       border-radius: 20px;
@@ -512,7 +535,60 @@
 
     .modal-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
     .modal-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    /* 10s Ad Countdown Box */
+    .ad-timer-badge {
+      display: inline-block;
+      background: rgba(0, 245, 212, 0.14);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .ad-box {
+      display: block;
+      text-decoration: none;
+      background: linear-gradient(145deg, rgba(157, 78, 221, 0.2), rgba(255, 42, 133, 0.14));
+      border: 1px dashed rgba(0, 245, 212, 0.55);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .ad-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+    }
+
+    .ad-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .ad-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .ad-banner-img {
+      width: 100%;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+    }
 
     .share-grid {
       display: grid;
@@ -563,20 +639,22 @@
   <div class="particles" id="particles"></div>
 
   <div class="wrap">
-    <!-- Top Header -->
     <header class="topbar">
-      <div class="brand-group">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="36" height="36" rx="11" fill="url(#jaGrad)"/>
-          <path d="M11 12H25L15 24H25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="27" cy="9" r="3" fill="#00f5d4"/>
-          <defs>
-            <linearGradient id="jaGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#9d4edd"/>
-              <stop offset="1" stop-color="#ff2a85"/>
-            </linearGradient>
-          </defs>
-        </svg>
+      <!-- App Logo: 5 बार टैप करने पर छुपा हुआ Admin Login बटन दिखेगा -->
+      <div class="brand-group" id="secretLogoTrigger" onclick="handleLogoTap()">
+        <div class="brand-logo-tap">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="11" fill="url(#jaGrad)"/>
+            <path d="M11 12H25L15 24H25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27" cy="9" r="3" fill="#00f5d4"/>
+            <defs>
+              <linearGradient id="jaGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#9d4edd"/>
+                <stop offset="1" stop-color="#ff2a85"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
         <div class="brand-title">JA APP HUB</div>
       </div>
 
@@ -586,7 +664,6 @@
       </div>
     </header>
 
-    <!-- Hero Banner -->
     <section class="hero">
       <div class="hero-kicker">Daily Application Link Portal</div>
       <h1>JA <span>APP</span> HUB</h1>
@@ -597,13 +674,11 @@
       </div>
     </section>
 
-    <!-- Notice -->
     <div class="notice-bar">
       <span>⚡</span>
       <span>सभी लिस्टेड आइटम Android Applications हैं। रोज़ाना नया लिंक यहाँ अपडेट किया जाता है।</span>
     </div>
 
-    <!-- Simple Admin Panel: App Name + Image + Link -->
     <section class="admin-panel" id="adminPanel">
       <h3>🛠️ Add / Update Application (Live Cloud Sync)</h3>
 
@@ -628,7 +703,6 @@
       </div>
     </section>
 
-    <!-- Applications List -->
     <section id="appsArea">
       <div class="section-top">
         <h2>Applications</h2>
@@ -640,7 +714,6 @@
       <div class="cards-stack" id="appsList"></div>
     </section>
 
-    <!-- Updates & Notices -->
     <section class="chat-card" id="updatesArea">
       <div class="chat-top">
         <h3>Updates & Notices</h3>
@@ -652,9 +725,30 @@
         <button class="btn-neon" type="submit">Post</button>
       </form>
       <div class="visitor-note" id="visitorNote">
-        🔒 केवल Admin को लॉगिन और नए एप्लीकेशन लिंक जोड़ने की अनुमति है।
+        🔒 सभी एप्लीकेशन लिंक्स रोज़ यहाँ अपडेट किए जाते हैं।
       </div>
     </section>
+  </div>
+
+  <!-- 10-Second Ad Countdown Modal before Link -->
+  <div class="modal-bg" id="adGateModal">
+    <div class="modal-card">
+      <div class="ad-timer-badge" id="adCountdownBadge">⏳ 10 सेकंड प्रतीक्षा करें...</div>
+      <h3 id="adTargetAppName">Application Link</h3>
+      <p class="modal-sub">10 सेकंड बाद आपका एप्लीकेशन लिंक खुल जाएगा।</p>
+
+      <a class="ad-box" id="adSponsorBox" href="https://t.me/JAprogrammer" target="_blank" rel="noopener noreferrer">
+        <div class="ad-tag">⚡ Sponsored • Tap to Visit</div>
+        <div class="ad-title" id="adSponsorTitle">JAprogrammer Official Updates</div>
+        <div class="ad-desc" id="adSponsorDesc">नए ऐप्स, टूल्स और अपडेट्स के लिए चैनल देखें।</div>
+        <img id="adBannerImg" class="ad-banner-img" alt="Sponsor Banner" />
+      </a>
+
+      <div class="modal-btns">
+        <button class="btn-outline" onclick="closeAdGateModal()">Cancel</button>
+        <button class="btn-neon" id="continueLinkBtn" disabled onclick="proceedToTargetLink()">10s में लिंक खुलेगा...</button>
+      </div>
+    </div>
   </div>
 
   <!-- Password-Only Admin Login Modal -->
@@ -704,12 +798,19 @@
       measurementId: "G-QDS02SMKWE"
     };
 
+    const AD_CONFIG = {
+      seconds: 10,
+      sponsorTitle: "JAprogrammer Official Updates",
+      sponsorDesc: "नए Android Apps और ताज़ा अपडेट्स के लिए चैनल देखें।",
+      sponsorUrl: "https://t.me/JAprogrammer",
+      bannerImageUrl: ""
+    };
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const appsRef = ref(db, "apps");
     const noticesRef = ref(db, "notices");
 
-    // Floating Neon Dots
     const particleBox = document.getElementById("particles");
     const neonPalette = ["#9d4edd", "#ff2a85", "#00f5d4", "#4cc9f0"];
     for (let i = 0; i < 24; i++) {
@@ -742,6 +843,95 @@
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2600);
     }
+
+    // Secret 5-Tap Logo Unlock for Admin Login
+    let logoTapCount = 0;
+    let logoTapResetTimer = null;
+    let isAdminButtonUnlocked = false;
+
+    window.handleLogoTap = function() {
+      if (isAdminLoggedIn || isAdminButtonUnlocked) {
+        if (!isAdminLoggedIn) {
+          window.openAdminModal();
+        }
+        return;
+      }
+
+      logoTapCount += 1;
+      clearTimeout(logoTapResetTimer);
+      logoTapResetTimer = setTimeout(() => {
+        logoTapCount = 0;
+      }, 2500);
+
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        isAdminButtonUnlocked = true;
+        const adminBtn = document.getElementById("adminLoginBtn");
+        adminBtn.classList.add("unlocked");
+        showToast("🔓 Admin Login अनलॉक हो गया!");
+        window.openAdminModal();
+      }
+    };
+
+    // 10-Second Ad Gate Logic
+    let pendingTargetUrl = "";
+    let adCountdownTimer = null;
+
+    window.openLinkWithCountdown = function(encodedUrl, appName) {
+      pendingTargetUrl = decodeURIComponent(encodedUrl);
+      if (!pendingTargetUrl) return;
+
+      clearInterval(adCountdownTimer);
+      let remaining = AD_CONFIG.seconds;
+
+      document.getElementById("adTargetAppName").textContent = appName || "Application Link";
+      document.getElementById("adSponsorTitle").textContent = AD_CONFIG.sponsorTitle;
+      document.getElementById("adSponsorDesc").textContent = AD_CONFIG.sponsorDesc;
+      document.getElementById("adSponsorBox").href = AD_CONFIG.sponsorUrl;
+
+      const bannerImg = document.getElementById("adBannerImg");
+      if (AD_CONFIG.bannerImageUrl) {
+        bannerImg.src = AD_CONFIG.bannerImageUrl;
+        bannerImg.style.display = "block";
+      } else {
+        bannerImg.style.display = "none";
+      }
+
+      const badge = document.getElementById("adCountdownBadge");
+      const btn = document.getElementById("continueLinkBtn");
+
+      badge.textContent = `⏳ ${remaining} सेकंड प्रतीक्षा करें...`;
+      btn.disabled = true;
+      btn.textContent = `${remaining}s में लिंक खुलेगा...`;
+
+      document.getElementById("adGateModal").classList.add("open");
+
+      adCountdownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          badge.textContent = `⏳ ${remaining} सेकंड प्रतीक्षा करें...`;
+          btn.textContent = `${remaining}s में लिंक खुलेगा...`;
+        } else {
+          clearInterval(adCountdownTimer);
+          badge.textContent = "✓ 10 सेकंड पूरे हो गए!";
+          btn.disabled = false;
+          btn.textContent = "↗ अब लिंक खोलें";
+        }
+      }, 1000);
+    };
+
+    window.closeAdGateModal = function() {
+      clearInterval(adCountdownTimer);
+      pendingTargetUrl = "";
+      document.getElementById("adGateModal").classList.remove("open");
+    };
+
+    window.proceedToTargetLink = function() {
+      if (!pendingTargetUrl) return;
+      const finalUrl = pendingTargetUrl;
+      window.closeAdGateModal();
+      window.open(finalUrl, "_blank", "noopener,noreferrer");
+    };
 
     // Share Website or Specific App Card
     async function triggerShare(title, text, url) {
@@ -824,7 +1014,6 @@
       { sender: "ADMIN", text: "सभी एप्लीकेशन लिंक्स रोज़ यहाँ अपडेट किए जाते हैं।" }
     ];
 
-    // Real-time listener for Apps from Firebase
     onValue(appsRef, (snapshot) => {
       isFirebaseConnected = true;
       const data = snapshot.val();
@@ -834,7 +1023,6 @@
           ...data[key]
         })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       } else {
-        // Seed initial default apps once if DB is completely empty
         defaultApps.forEach(item => {
           set(ref(db, "apps/" + item.id), item);
         });
@@ -849,7 +1037,6 @@
       window.renderApps();
     });
 
-    // Real-time listener for Notices from Firebase
     onValue(noticesRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
@@ -875,13 +1062,16 @@
 
       if (isAdminLoggedIn) {
         adminBtn.textContent = "Admin Active";
-        adminBtn.classList.add("active");
+        adminBtn.classList.add("unlocked", "active");
         adminPanel.classList.add("open");
         noticeForm.classList.add("show");
         visitorNote.style.display = "none";
       } else {
         adminBtn.textContent = "Admin Login";
         adminBtn.classList.remove("active");
+        if (!isAdminButtonUnlocked) {
+          adminBtn.classList.remove("unlocked");
+        }
         adminPanel.classList.remove("open");
         noticeForm.classList.remove("show");
         visitorNote.style.display = "block";
@@ -890,7 +1080,6 @@
       window.renderApps();
     }
 
-    // Compress gallery image slightly so Firebase Realtime Database accepts it fast
     window.handleImageFile = function(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1023,6 +1212,7 @@
           : "";
 
         const safeName = (app.name || "").replace(/'/g, "\'");
+        const encodedUrl = encodeURIComponent(app.url || "");
 
         return `
           <article class="app-card">
@@ -1034,7 +1224,7 @@
               </div>
             </div>
             <div class="card-actions">
-              <a class="btn-link" href="${app.url}" target="_blank" rel="noopener noreferrer">↗ Get App Link</a>
+              <button class="btn-link" onclick="openLinkWithCountdown('${encodedUrl}', '${safeName}')">↗ Get App Link</button>
               <button class="btn-card-share" onclick="shareAppCard('${safeName}')">Share</button>
               ${deleteBtnHtml}
             </div>
@@ -1070,7 +1260,9 @@
 
     window.logoutAdmin = function() {
       isAdminLoggedIn = false;
+      isAdminButtonUnlocked = false;
       refreshAdminUI();
+      showToast("🔒 Admin छिपा दिया गया");
     };
 
     function renderNotices() {
@@ -1100,7 +1292,6 @@
       }
     };
 
-    // Auto-filter if someone opens a shared ?app=Name link
     const urlParams = new URLSearchParams(window.location.search);
     const sharedAppQuery = urlParams.get("app");
     if (sharedAppQuery) {

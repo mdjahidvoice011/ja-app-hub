@@ -3,19 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAprogrammer — App Link Hub</title>
+  <title>JA APP HUB — Store & Link Portal</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <style>
     :root {
-      --bg-dark: #06050e;
-      --bg-card: #120e24;
-      --bg-card-hover: #191333;
-      --neon-purple: #9d4edd;
-      --neon-pink: #ff2a85;
-      --neon-cyan: #00f5d4;
-      --border-glow: rgba(157, 78, 221, 0.42);
+      --bg-main: #09090b;
+      --bg-card: #141418;
+      --bg-card-2: #1b1b22;
+      --bg-nav: #0e0e12;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.14);
+      --accent-border: rgba(250, 204, 21, 0.45);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --cyan: #00f5d4;
+      --pink: #ff2a85;
+    }
+
+    body.theme-gold-rich {
+      --bg-main: #0c0803;
+      --bg-card: #1a1206;
+      --bg-card-2: #241908;
+      --bg-nav: #120c04;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --accent-border: rgba(251, 191, 36, 0.55);
+      --text-main: #fef9c3;
+      --text-muted: #d6c79c;
+      --border-subtle: rgba(251, 191, 36, 0.18);
+    }
+
+    body.theme-light {
+      --bg-main: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-card-2: #f8fafc;
+      --bg-nav: #ffffff;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --accent-border: rgba(202, 138, 4, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -28,58 +57,127 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #241047 0%, var(--bg-dark) 62%);
+      background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
+      padding-bottom: 84px;
       overflow-x: hidden;
-      padding-bottom: 48px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .dot {
-      position: absolute;
-      border-radius: 50%;
-      animation: rise linear infinite;
-      filter: blur(0.4px);
-    }
-
-    @keyframes rise {
-      0% { transform: translateY(108vh) scale(0.7); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(-12vh) scale(1.25); opacity: 0; }
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .topbar {
+    /* Top Sticky Install Strip (Like Image Top Banner) */
+    .top-install-strip {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 12px 14px;
-      background: rgba(18, 14, 36, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glow);
-      border-radius: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 0 24px rgba(157, 78, 221, 0.16);
+      padding: 8px 10px;
+      background: linear-gradient(90deg, #e11d48, #f43f5e, #fb7185);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-group {
+    .top-install-strip.hidden {
+      display: none;
+    }
+
+    .strip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .strip-close-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .strip-app-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #e11d48;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .strip-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .strip-text {
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+    }
+
+    .strip-dl-btn {
+      background: #ffffff;
+      color: #e11d48;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 12px 24px;
+    }
+
+    /* Top Store Header */
+    .store-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-tap-area {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -88,498 +186,758 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .brand-logo-tap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 11px;
-      transition: transform 0.12s ease;
-    }
-
-    .brand-logo-tap:active {
-      transform: scale(0.92);
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill-share {
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid rgba(0, 245, 212, 0.55);
-      background: rgba(0, 245, 212, 0.14);
-      color: var(--neon-cyan);
-    }
-
-    .pill-admin {
-      display: none;
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid rgba(255, 42, 133, 0.55);
-      background: rgba(255, 42, 133, 0.16);
-      color: #ffd6e8;
-      box-shadow: 0 0 14px rgba(255, 42, 133, 0.22);
-    }
-
-    .pill-admin.unlocked {
-      display: inline-block;
-    }
-
-    .pill-admin.active {
-      display: inline-block;
-      border-color: var(--neon-cyan);
-      background: rgba(0, 245, 212, 0.16);
-      color: var(--neon-cyan);
-    }
-
-    .hero {
-      background: linear-gradient(150deg, rgba(157, 78, 221, 0.24), rgba(18, 14, 36, 0.96));
-      border: 1px solid var(--border-glow);
-      border-radius: 24px;
-      padding: 22px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(157, 78, 221, 0.16);
-    }
-
-    .hero-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      color: var(--neon-cyan);
-      margin-bottom: 8px;
-    }
-
-    .hero h1 {
-      font-size: 1.85rem;
-      line-height: 1.15;
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.45;
-      margin-bottom: 16px;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-neon {
-      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
-      color: #fff;
-      border: none;
+    .brand-logo-box {
+      width: 46px;
+      height: 46px;
       border-radius: 13px;
-      padding: 10px 18px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(255, 42, 133, 0.35);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-neon:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .btn-apk-hero {
-      background: linear-gradient(135deg, #00c9a7, #0081cf);
-      color: #fff;
-      border: none;
-      border-radius: 13px;
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(0, 245, 212, 0.28);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 13px;
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    /* Official App Download Banner Card */
-    .official-apk-card {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(157, 78, 221, 0.2));
-      border: 1px solid rgba(0, 245, 212, 0.5);
-      border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.12);
-    }
-
-    .official-apk-info h4 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      margin-bottom: 3px;
-    }
-
-    .official-apk-info p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    .btn-download-official {
-      background: linear-gradient(135deg, #00f5d4, #00bbf9);
-      color: #06050e;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
-    }
-
-    .notice-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      background: rgba(255, 42, 133, 0.12);
-      border: 1px solid rgba(255, 42, 133, 0.36);
-      font-size: 0.84rem;
-      margin-bottom: 16px;
-    }
-
-    .admin-panel {
-      display: none;
-      background: linear-gradient(160deg, rgba(25, 19, 51, 0.96), rgba(12, 9, 24, 0.98));
-      border: 1px solid var(--neon-cyan);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 24px rgba(0, 245, 212, 0.18);
-    }
-
-    .admin-panel.open { display: block; }
-
-    .admin-panel h3 {
-      color: var(--neon-cyan);
-      font-size: 1rem;
-      margin-bottom: 12px;
-    }
-
-    .admin-divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.12);
-      margin: 16px 0;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .field {
-      width: 100%;
-      background: #080612;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--text-main);
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    .field:focus { border-color: var(--neon-cyan); }
-
-    .img-preview-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .img-preview {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid var(--neon-cyan);
-      background: #080612;
-      display: none;
-    }
-
-    .img-preview.show { display: block; }
-
-    .admin-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .section-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .section-top h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .badge-count {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      background: rgba(0, 245, 212, 0.12);
-      border: 1px solid rgba(0, 245, 212, 0.32);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 15px;
-      padding: 12px 14px;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    .cards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .app-card {
-      background: linear-gradient(180deg, var(--bg-card-hover), var(--bg-card));
-      border: 1px solid var(--border-glow);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 245, 212, 0.55);
-    }
-
-    .app-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .app-logo {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      background: linear-gradient(135deg, #9d4edd, #ff2a85);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 1.3rem;
       color: #fff;
-      flex-shrink: 0;
+      font-size: 1.05rem;
       overflow: hidden;
-      box-shadow: 0 0 16px rgba(157, 78, 221, 0.38);
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+      transition: transform 0.12s ease;
     }
 
-    .app-logo img {
+    .brand-logo-box:active {
+      transform: scale(0.92);
+    }
+
+    .brand-logo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .app-name {
-      font-size: 1.1rem;
-      font-weight: 800;
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
     }
 
-    .app-type-line {
-      font-size: 0.8rem;
-      color: var(--neon-cyan);
+    .brand-sub {
+      font-size: 0.68rem;
       font-weight: 700;
-      margin-top: 4px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
-    .card-actions {
+    .header-pills {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
-    .btn-link {
-      flex: 1;
-      background: linear-gradient(135deg, #7c3aed, #ff2a85);
-      color: #fff;
-      border: none;
-      border-radius: 13px;
-      padding: 11px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .btn-card-share {
-      background: rgba(0, 245, 212, 0.14);
-      border: 1px solid rgba(0, 245, 212, 0.45);
-      color: var(--neon-cyan);
-      border-radius: 13px;
-      padding: 11px 14px;
-      font-size: 0.84rem;
+    .icon-pill {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn-del {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .chat-top {
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
+      gap: 5px;
     }
 
-    .live-pill {
-      color: var(--neon-cyan);
+    /* Hidden Admin button: remains hidden until 5 taps on logo */
+    .pill-admin {
+      display: none;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 42, 133, 0.55);
+      background: rgba(255, 42, 133, 0.16);
+      color: #ff77b2;
       font-size: 0.78rem;
       font-weight: 800;
+      cursor: pointer;
     }
 
-    .chat-feed {
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
+    .pill-admin.unlocked,
+    .pill-admin.active {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
-    .chat-item {
-      background: rgba(255, 42, 133, 0.1);
-      border: 1px solid rgba(255, 42, 133, 0.5);
-      border-radius: 13px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-    }
-
-    .chat-sender {
-      font-size: 0.72rem;
+    .btn-tg {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: #ff77b2;
-      margin-bottom: 3px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
     }
 
-    .chat-form {
+    .btn-search-toggle {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .search-collapse {
       display: none;
-      gap: 8px;
+      margin-top: 10px;
     }
 
-    .chat-form.show { display: flex; }
+    .search-collapse.open {
+      display: block;
+    }
 
-    .chat-form input {
-      flex: 1;
-      background: #080612;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 13px;
+    .search-input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
       padding: 10px 12px;
       color: var(--text-main);
+      font-size: 0.88rem;
       outline: none;
     }
 
-    .visitor-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 9px 12px;
+    /* Official App Download Card */
+    .official-app-card {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-card));
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
+    .official-app-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .official-app-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #09090b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .official-app-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .official-app-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .official-app-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .btn-official-dl {
+      background: var(--accent);
+      color: #09090b;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Banner Carousel + Logo Banner Slots */
+    .banner-section {
+      margin-bottom: 12px;
+    }
+
+    .promo-banner-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.25), var(--bg-card));
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .promo-banner-img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: none;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .promo-banner-img.show {
+      display: block;
+    }
+
+    .promo-banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .promo-app-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7c3aed, #ff2a85);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .promo-app-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .promo-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .promo-ver {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .btn-get-yellow {
+      background: var(--accent);
+      color: #09090b;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-get-yellow:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .c-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .c-dot.active {
+      width: 18px;
+      background: var(--accent);
+    }
+
+    /* Top Logo Banner Strip (2 Logo Banners) */
+    .logo-banners-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .logo-banner-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .logo-banner-slot:hover {
+      border-color: var(--accent-border);
+    }
+
+    .logo-banner-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--accent);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-banner-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-banner-text {
+      min-width: 0;
+    }
+
+    .logo-banner-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .logo-banner-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Category Filter Pills Row */
+    .cat-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .cat-scroller::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .count-chip {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* 2-Column Store App Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .store-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .store-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #2563eb, #00bbf9);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .store-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .store-app-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .store-cat-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .store-ver-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .store-downloads {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .store-card-btns {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .btn-card-get {
+      flex: 1;
+      background: var(--accent);
+      color: #09090b;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-card-del {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Tab Views */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .box-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .box-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .notice-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-yellow-full {
+      width: 100%;
+      background: var(--accent);
+      color: #09090b;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-sec {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 10px 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .user-id-box {
+      background: var(--bg-main);
+      border: 1px dashed var(--accent-border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--accent);
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 14px 0;
+    }
+
+    .img-preview {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      display: none;
+    }
+
+    .img-preview.show {
+      display: block;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-nav);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 45;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -587,115 +945,81 @@
       display: none;
       place-items: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 70;
     }
 
-    .modal-bg.open { display: grid; }
+    .modal-bg.open {
+      display: grid;
+    }
 
     .modal-card {
       width: 100%;
       max-width: 410px;
-      background: #130f26;
-      border: 1px solid var(--border-glow);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 0 32px rgba(157, 78, 221, 0.25);
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 16px;
     }
 
-    .modal-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
-    .modal-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .modal-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
 
-    /* 10s Ad Countdown Box */
-    .ad-timer-badge {
+    .modal-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ad-badge {
       display: inline-block;
-      background: rgba(0, 245, 212, 0.14);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 5px 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .ad-box {
       display: block;
       text-decoration: none;
-      background: linear-gradient(145deg, rgba(157, 78, 221, 0.2), rgba(255, 42, 133, 0.14));
-      border: 1px dashed rgba(0, 245, 212, 0.55);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--bg-card-2);
+      border: 1px dashed var(--accent-border);
+      border-radius: 14px;
+      padding: 12px;
       color: var(--text-main);
-    }
-
-    .ad-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--neon-cyan);
-      margin-bottom: 6px;
-    }
-
-    .ad-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .ad-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .ad-banner-img {
-      width: 100%;
-      max-height: 120px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 8px;
-      display: none;
-    }
-
-    .share-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .share-opt {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-main);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
+      margin-bottom: 10px;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 76px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(18, 14, 36, 0.96);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      padding: 10px 18px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 90;
-      box-shadow: 0 0 20px rgba(0, 245, 212, 0.25);
     }
 
     .toast.show {
@@ -705,174 +1029,283 @@
   </style>
 </head>
 <body>
-  <div class="particles" id="particles"></div>
+  <!-- Top Sticky App Download Strip -->
+  <div class="top-install-strip" id="topInstallStrip">
+    <div class="strip-left">
+      <button class="strip-close-btn" type="button" onclick="dismissTopInstallStrip()" aria-label="Close">✕</button>
+      <div class="strip-app-icon" id="stripAppIcon">JA</div>
+      <div class="strip-text" id="stripAppText">JA App Hub — Official App डाउनलोड करें</div>
+    </div>
+    <a class="strip-dl-btn" id="stripDownloadBtn" href="./JA-App-Hub.apk" download="JA-App-Hub.apk" onclick="handleOfficialAppDownload(event)">Download</a>
+  </div>
 
   <div class="wrap">
-    <header class="topbar">
-      <!-- App Logo: 5 बार टैप करने पर छुपा हुआ Admin Login बटन दिखेगा -->
-      <div class="brand-group" id="secretLogoTrigger" onclick="handleLogoTap()">
-        <div class="brand-logo-tap">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="36" height="36" rx="11" fill="url(#jaGrad)"/>
-            <path d="M11 12H25L15 24H25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="27" cy="9" r="3" fill="#00f5d4"/>
-            <defs>
-              <linearGradient id="jaGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#9d4edd"/>
-                <stop offset="1" stop-color="#ff2a85"/>
-              </linearGradient>
-            </defs>
-          </svg>
+    <!-- Top Header -->
+    <header class="store-header">
+      <div class="header-top-row">
+        <!-- Hidden Admin Trigger: 5 Taps on Logo -->
+        <div class="brand-tap-area" id="secretLogoTrigger" onclick="handleLogoTap()">
+          <div class="brand-logo-box" id="headerBrandLogo">JA</div>
+          <div>
+            <div class="brand-name">JA APP HUB</div>
+            <div class="brand-sub">APPS • EDITING • GAMING</div>
+          </div>
         </div>
-        <div class="brand-title">JA APP HUB</div>
+
+        <div class="header-pills">
+          <button class="icon-pill" type="button" onclick="openShareModal()" title="Share">🔗 Share</button>
+          <button class="pill-admin" id="adminLoginBtn" onclick="openAdminModal()">Admin</button>
+        </div>
       </div>
 
-      <div class="top-actions">
-        <button class="pill-share" onclick="shareWebsite()">🔗 Share</button>
-        <button class="pill-admin" id="adminLoginBtn" onclick="openAdminModal()">Admin Login</button>
+      <div class="header-action-row">
+        <a class="btn-tg" id="headerTgBtn" href="https://t.me/JAprogrammer" target="_blank" rel="noopener noreferrer">✈ Join Telegram</a>
+        <button class="btn-search-toggle" onclick="toggleSearchBox()">🔍 Search Apps</button>
+      </div>
+
+      <div class="search-collapse" id="searchCollapse">
+        <input class="search-input" type="text" id="searchBox" placeholder="App, Editing या Game का नाम खोजें..." oninput="renderAppsGrid()" />
       </div>
     </header>
 
-    <section class="hero">
-      <div class="hero-kicker">Daily Application Link Portal</div>
-      <h1>JA <span>APP</span> HUB</h1>
-      <p>यहाँ सभी Android Applications के ताज़ा लिंक रोज़ अपडेट किए जाते हैं — वेबसाइट चलाएं या सीधा हमारा Android App डाउनलोड करें।</p>
-      <div class="hero-btns">
-        <a href="#appsArea" class="btn-neon">Explore Apps</a>
-        <a id="heroApkDownloadBtn" class="btn-apk-hero" href="./JA-App-Hub.apk" download="JA-App-Hub.apk" onclick="handleOfficialApkClick(event)">⬇ Download Official App</a>
-        <button class="btn-outline" onclick="shareWebsite()">📤 Share Website</button>
-      </div>
-    </section>
-
-    <!-- Official JA App Hub Android APK Download Card -->
-    <section class="official-apk-card">
-      <div class="official-apk-info">
-        <h4>📱 JA App Hub — Official Android App</h4>
-        <p id="officialApkDesc">अपने फ़ोन में JA App Hub ऐप इंस्टॉल करें और सभी लाइव ऐप्स सीधे ऐप में चलाएं।</p>
-      </div>
-      <a id="cardApkDownloadBtn" class="btn-download-official" href="./JA-App-Hub.apk" download="JA-App-Hub.apk" onclick="handleOfficialApkClick(event)">⬇ Download APK</a>
-    </section>
-
-    <div class="notice-bar">
-      <span>⚡</span>
-      <span>सभी लिस्टेड आइटम Android Applications हैं। रोज़ाना नया लिंक यहाँ अपडेट किया जाता है।</span>
-    </div>
-
+    <!-- Admin Panel (Visible ONLY when signed in with Firebase Auth) -->
     <section class="admin-panel" id="adminPanel">
-      <h3>🛠️ Add / Update Application (Live Cloud Sync)</h3>
-
-      <label class="field-label" for="appNameInput">1. एप्लीकेशन का नाम (App Name)</label>
-      <input class="field" type="text" id="appNameInput" placeholder="जैसे: CapCut Pro या कोई भी ऐप का नाम" />
-
-      <label class="field-label" for="appImageFile">2. एप्लीकेशन की इमेज चुनें (गैलरी से या नीचे Image URL डालें)</label>
-      <input class="field" type="file" id="appImageFile" accept="image/*" onchange="handleImageFile(event)" />
-      <input class="field" type="url" id="appImageUrl" placeholder="या इमेज लिंक पेस्ट करें (https://...)" oninput="previewUrlImage()" />
-
-      <div class="img-preview-row">
-        <img id="imgPreview" class="img-preview" alt="App Logo Preview" />
-        <span id="previewLabel" style="font-size: 0.78rem; color: var(--text-muted);">इमेज प्रीव्यू यहाँ दिखेगा</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <h3 style="margin-bottom:0;">🛠️ Admin Panel — Add / Edit App & Banners</h3>
+        <span id="adminEmailBadge" style="font-size:0.72rem;font-weight:800;color:var(--cyan);"></span>
       </div>
 
-      <label class="field-label" for="appLinkInput">3. एप्लीकेशन का लिंक (Download Link)</label>
+      <label class="field-label" for="appNameInput">1. नाम (App / Editing / Game)</label>
+      <input class="field" type="text" id="appNameInput" placeholder="जैसे: CapCut Pro, Hill Climb, Alight Motion" />
+
+      <label class="field-label" for="appCategoryInput">2. श्रेणी चुनें (Category)</label>
+      <select class="field" id="appCategoryInput">
+        <option value="Apps">Apps</option>
+        <option value="Editing">Editing</option>
+        <option value="Gaming">Gaming</option>
+        <option value="Trending">Trending</option>
+      </select>
+
+      <label class="field-label" for="appVersionInput">3. वर्ज़न / टैग (Version / Badge)</label>
+      <input class="field" type="text" id="appVersionInput" placeholder="जैसे: v14.2 या Latest" />
+
+      <label class="field-label" for="appImageFile">4. आइकन इमेज (गैलरी से या नीचे URL)</label>
+      <input class="field" type="file" id="appImageFile" accept="image/*" onchange="handleImageFile(event)" />
+      <input class="field" type="url" id="appImageUrl" placeholder="Icon Image URL (https://...)" oninput="previewUrlImage()" />
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img id="imgPreview" class="img-preview" alt="Preview" />
+        <span id="previewLabel" style="font-size:0.76rem;color:var(--text-muted);">आइकन प्रीव्यू</span>
+      </div>
+
+      <label class="field-label" for="appBannerUrlInput">5. बैनर इमेज URL (Featured Banner के लिए — वैकल्पिक)</label>
+      <input class="field" type="url" id="appBannerUrlInput" placeholder="Banner Image URL (https://...)" />
+
+      <label class="field-label" for="appLinkInput">6. डाउनलोड / लिंक URL</label>
       <input class="field" type="url" id="appLinkInput" placeholder="https://..." />
 
-      <div class="admin-actions">
-        <button class="btn-neon" id="saveAppBtn" onclick="saveNewApp()">Save & Publish Live</button>
-        <button class="btn-outline" onclick="logoutAdmin()">Admin Logout</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-yellow-full" style="flex:1;" id="saveAppBtn" onclick="saveNewApp()">Save & Publish Live</button>
+        <button class="btn-sec" onclick="logoutAdmin()">Logout</button>
       </div>
 
       <div class="admin-divider"></div>
 
-      <h3>📲 Official JA App Hub APK Link Settings</h3>
-      <label class="field-label" for="officialApkUrlInput">अपनी खुद की ऐप का APK लिंक (GitHub पर रखा ./JA-App-Hub.apk या कोई भी सीधा APK लिंक)</label>
-      <input class="field" type="text" id="officialApkUrlInput" placeholder="./JA-App-Hub.apk या https://..." />
-      <div class="admin-actions">
-        <button class="btn-apk-hero" id="saveOfficialApkBtn" onclick="saveOfficialApkUrl()">Update Official App Link</button>
-      </div>
+      <h3>📲 Official App Download Settings</h3>
+      <label class="field-label" for="offAppTitleInput">Official App Title</label>
+      <input class="field" type="text" id="offAppTitleInput" placeholder="JA App Hub Official App" />
+      <label class="field-label" for="offAppSubInput">Official App Subtitle / Size / Version</label>
+      <input class="field" type="text" id="offAppSubInput" placeholder="Android APK • v1.0 • Direct Download" />
+      <label class="field-label" for="offAppUrlInput">Official APK / Download Link (जैसे ./JA-App-Hub.apk या https://...)</label>
+      <input class="field" type="text" id="offAppUrlInput" placeholder="./JA-App-Hub.apk या https://..." />
+
+      <div class="admin-divider"></div>
+
+      <h3>🖼️ Top 2 Logo Banners Settings</h3>
+      <label class="field-label">Logo Banner 1 (Title / Sub / Logo URL / Link)</label>
+      <input class="field" type="text" id="lb1Title" placeholder="Banner 1 Title (जैसे: Video Editing Hub)" />
+      <input class="field" type="text" id="lb1Sub" placeholder="Banner 1 Subtitle (जैसे: CapCut & Presets)" />
+      <input class="field" type="url" id="lb1Logo" placeholder="Banner 1 Logo Image URL" />
+      <input class="field" type="url" id="lb1Url" placeholder="Banner 1 Link (https://...)" />
+
+      <label class="field-label">Logo Banner 2 (Title / Sub / Logo URL / Link)</label>
+      <input class="field" type="text" id="lb2Title" placeholder="Banner 2 Title (जैसे: Gaming Zone)" />
+      <input class="field" type="text" id="lb2Sub" placeholder="Banner 2 Subtitle (जैसे: 2D & Action APKs)" />
+      <input class="field" type="url" id="lb2Logo" placeholder="Banner 2 Logo Image URL" />
+      <input class="field" type="url" id="lb2Url" placeholder="Banner 2 Link (https://...)" />
+
+      <label class="field-label">Header Telegram Link</label>
+      <input class="field" type="url" id="tgChannelInput" placeholder="https://t.me/JAprogrammer" />
+
+      <button class="btn-yellow-full" id="saveBannersBtn" onclick="saveLogoBanners()">Save Official App & Banners</button>
     </section>
 
-    <section id="appsArea">
-      <div class="section-top">
-        <h2>Applications</h2>
-        <span class="badge-count" id="appCounter">Loading...</span>
+    <!-- TAB 1: HOME -->
+    <div class="tab-panel active" id="tab-home">
+      <section class="banner-section">
+        <div class="promo-banner-card" id="promoBannerCard">
+          <img id="promoBannerImg" class="promo-banner-img" alt="Featured Banner" />
+          <div class="promo-banner-row">
+            <div class="promo-app-badge" id="promoBadgeIcon">JA</div>
+            <div class="promo-meta">
+              <div class="promo-title" id="promoAppTitle">Featured App</div>
+              <span class="promo-ver" id="promoAppVer">Latest</span>
+            </div>
+            <button class="btn-get-yellow" id="promoGetBtn">GET</button>
+          </div>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+
+        <!-- Top 2 Logo Banners -->
+        <div class="logo-banners-grid" id="logoBannersGrid"></div>
+      </section>
+
+      <!-- Categories: Apps, Editing, Gaming + All / Trending -->
+      <div class="cat-scroller" id="categoryScroller">
+        <button class="cat-pill active" data-cat="All" onclick="selectCategory('All')">All</button>
+        <button class="cat-pill" data-cat="Apps" onclick="selectCategory('Apps')">📱 Apps</button>
+        <button class="cat-pill" data-cat="Editing" onclick="selectCategory('Editing')">🎬 Editing</button>
+        <button class="cat-pill" data-cat="Gaming" onclick="selectCategory('Gaming')">🎮 Gaming</button>
+        <button class="cat-pill" data-cat="Trending" onclick="selectCategory('Trending')">🔥 Trending</button>
       </div>
 
-      <input class="search-input" type="text" id="searchBox" placeholder="Search application..." oninput="renderApps()" />
-
-      <div class="cards-stack" id="appsList"></div>
-    </section>
-
-    <section class="chat-card" id="updatesArea">
-      <div class="chat-top">
-        <h3>Updates & Notices</h3>
-        <span class="live-pill" id="sessionStatus">● Connecting...</span>
+      <div class="section-head">
+        <h2 id="sectionHeading">All Items</h2>
+        <span class="count-chip" id="appCounter">0 items</span>
       </div>
-      <div class="chat-feed" id="chatFeed"></div>
-      <form class="chat-form" id="adminNoticeForm" onsubmit="postAdminNotice(event)">
-        <input type="text" id="noticeInput" placeholder="Admin अपडेट या सूचना लिखें..." required />
-        <button class="btn-neon" type="submit">Post</button>
-      </form>
-      <div class="visitor-note" id="visitorNote">
-        🔒 सभी एप्लीकेशन लिंक्स रोज़ यहाँ अपडेट किए जाते हैं।
+
+      <div class="apps-grid" id="appsGrid"></div>
+    </div>
+
+    <!-- TAB 2: UPDATES -->
+    <div class="tab-panel" id="tab-updates">
+      <div class="box-card">
+        <h3>📢 Announcements & Updates</h3>
+        <div id="noticesList"></div>
+        <form id="adminNoticeForm" style="display:none;margin-top:10px;" onsubmit="postAdminNotice(event)">
+          <input class="field" type="text" id="noticeInput" placeholder="नया अपडेट या सूचना लिखें..." required />
+          <button class="btn-yellow-full" type="submit">Post Update</button>
+        </form>
       </div>
-    </section>
+    </div>
+
+    <!-- TAB 3: REQUEST -->
+    <div class="tab-panel" id="tab-request">
+      <div class="box-card">
+        <h3>📩 Request an App / Game / Editing Tool</h3>
+        <p class="modal-sub">अपना यूज़र ID और ज़रूरी ऐप/गेम/एडिटिंग टूल का नाम भेजें।</p>
+        <div class="user-id-box" id="requestUserIdBox" onclick="copyUserId()">JA-USER</div>
+        <form onsubmit="submitAppRequest(event)">
+          <label class="field-label" for="requestAppInput">कौन सा App, Editing Tool या Game चाहिए?</label>
+          <input class="field" type="text" id="requestAppInput" placeholder="जैसे: VN Editor, CapCut, Car Game..." required />
+          <button class="btn-yellow-full" type="submit">Send Request</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 4: SETTINGS -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="box-card">
+        <h3>🆔 Your User ID</h3>
+        <div class="user-id-box" id="settingsUserIdBox" onclick="copyUserId()">JA-USER</div>
+        <p class="modal-sub" style="text-align:center;">ID कॉपी करने के लिए टैप करें</p>
+      </div>
+
+      <div class="box-card">
+        <h3>🎨 Theme</h3>
+        <div class="theme-grid">
+          <button class="theme-btn active" data-theme="dark" onclick="setTheme('dark')">Dark</button>
+          <button class="theme-btn" data-theme="gold-rich" onclick="setTheme('gold-rich')">Gold Rich</button>
+          <button class="theme-btn" data-theme="light" onclick="setTheme('light')">Light</button>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h3>ℹ️ Store Info</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);">JA APP HUB • Apps, Editing & Gaming Portal</p>
+      </div>
+    </div>
   </div>
 
-  <!-- 10-Second Ad Countdown Modal before Link -->
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-tab="updates" onclick="switchTab('updates')">
+      <span class="nav-icon">🔔</span>
+      <span>Updates</span>
+    </button>
+    <button class="nav-btn" data-tab="request" onclick="switchTab('request')">
+      <span class="nav-icon">➕</span>
+      <span>Request</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span class="nav-icon">⚙</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- 10s Countdown Modal -->
   <div class="modal-bg" id="adGateModal">
     <div class="modal-card">
-      <div class="ad-timer-badge" id="adCountdownBadge">⏳ 10 सेकंड प्रतीक्षा करें...</div>
-      <h3 id="adTargetAppName">Application Link</h3>
-      <p class="modal-sub">10 सेकंड बाद आपका एप्लीकेशन लिंक खुल जाएगा।</p>
+      <div class="ad-badge" id="adCountdownBadge">⏳ 10 सेकंड प्रतीक्षा करें...</div>
+      <h3 id="adTargetName">Application Link</h3>
+      <p class="modal-sub">10 सेकंड बाद लिंक खुल जाएगा।</p>
 
       <a class="ad-box" id="adSponsorBox" href="https://t.me/JAprogrammer" target="_blank" rel="noopener noreferrer">
-        <div class="ad-tag">⚡ Sponsored • Tap to Visit</div>
-        <div class="ad-title" id="adSponsorTitle">JAprogrammer Official Updates</div>
-        <div class="ad-desc" id="adSponsorDesc">नए ऐप्स, टूल्स और अपडेट्स के लिए चैनल देखें।</div>
-        <img id="adBannerImg" class="ad-banner-img" alt="Sponsor Banner" />
+        <div style="font-size:0.7rem;font-weight:800;color:var(--accent);margin-bottom:4px;">⚡ OFFICIAL CHANNEL</div>
+        <div style="font-size:0.92rem;font-weight:800;">JAprogrammer Official Updates</div>
+        <div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">नए Apps, Editing Tools और Games के लिए चैनल जॉइन करें।</div>
       </a>
 
       <div class="modal-btns">
-        <button class="btn-outline" onclick="closeAdGateModal()">Cancel</button>
-        <button class="btn-neon" id="continueLinkBtn" disabled onclick="proceedToTargetLink()">10s में लिंक खुलेगा...</button>
+        <button class="btn-sec" onclick="closeAdGateModal()">Cancel</button>
+        <button class="btn-get-yellow" id="continueLinkBtn" disabled onclick="proceedToTargetLink()">10s में लिंक खुलेगा...</button>
       </div>
     </div>
   </div>
 
-  <!-- Password-Only Admin Login Modal -->
+  <!-- Firebase Authentication Admin Login Modal -->
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
-      <h3>Admin Login</h3>
-      <p class="modal-sub">केवल Admin के लिए — अपना पासवर्ड दर्ज करें।</p>
-      <input class="field" type="password" id="adminPassInput" placeholder="Admin Password दर्ज करें" />
+      <h3>Firebase Admin Login</h3>
+      <p class="modal-sub">Firebase Authentication में रजिस्टर्ड ईमेल और पासवर्ड से लॉगिन करें।</p>
+      <label class="field-label" for="adminEmailInput">Admin Email</label>
+      <input class="field" type="email" id="adminEmailInput" placeholder="admin@example.com" autocomplete="email" />
+      <label class="field-label" for="adminPassInput">Password</label>
+      <input class="field" type="password" id="adminPassInput" placeholder="Firebase Password" autocomplete="current-password" />
       <div class="modal-btns">
-        <button class="btn-outline" onclick="closeAdminModal()">Cancel</button>
-        <button class="btn-neon" onclick="loginAdmin()">Login</button>
+        <button class="btn-sec" onclick="closeAdminModal()">Cancel</button>
+        <button class="btn-get-yellow" id="adminLoginSubmitBtn" onclick="loginAdmin()">Sign In</button>
       </div>
     </div>
   </div>
 
-  <!-- Fallback Share Modal -->
+  <!-- Share Modal -->
   <div class="modal-bg" id="shareModal">
     <div class="modal-card">
-      <h3 id="shareModalTitle">Share Website</h3>
-      <p class="modal-sub" id="shareModalSub">लिंक कॉपी करें या सीधे WhatsApp / Telegram पर शेयर करें:</p>
+      <h3>Share JA APP HUB</h3>
+      <p class="modal-sub">लिंक कॉपी करें या सीधे शेयर करें:</p>
       <input class="field" type="text" id="shareLinkBox" readonly />
-      <div class="share-grid">
-        <a class="share-opt" id="waShareBtn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="share-opt" id="tgShareBtn" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <a class="btn-tg" id="waShareBtn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn-tg" id="tgShareBtn" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
       <div class="modal-btns">
-        <button class="btn-outline" onclick="closeShareModal()">Close</button>
-        <button class="btn-neon" onclick="copyShareLink()">Copy Link</button>
+        <button class="btn-sec" onclick="closeShareModal()">Close</button>
+        <button class="btn-get-yellow" onclick="copyShareLink()">Copy Link</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toastBox">Link Copied!</div>
+  <div class="toast" id="toastBox">Done!</div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const firebaseConfig = {
@@ -886,173 +1319,391 @@
       measurementId: "G-QDS02SMKWE"
     };
 
-    const AD_CONFIG = {
-      seconds: 10,
-      sponsorTitle: "JAprogrammer Official Updates",
-      sponsorDesc: "नए Android Apps और ताज़ा अपडेट्स के लिए चैनल देखें।",
-      sponsorUrl: "https://t.me/JAprogrammer",
-      bannerImageUrl: ""
-    };
-
     const app = initializeApp(firebaseConfig);
+    try {
+      getAnalytics(app);
+    } catch (_) {}
+
+    const auth = getAuth(app);
     const db = getDatabase(app);
     const appsRef = ref(db, "apps");
     const noticesRef = ref(db, "notices");
-    const settingsRef = ref(db, "settings/officialApkUrl");
+    const requestsRef = ref(db, "requests");
+    const bannersRef = ref(db, "settings/storeBanners");
 
-    // Default Official APK path inside GitHub Pages repository
-    let officialApkUrl = "./JA-App-Hub.apk";
+    let isAdminLoggedIn = false;
+    let currentAdminEmail = "";
+    let isAdminButtonUnlocked = false;
+    let logoTapCount = 0;
+    let logoTapResetTimer = null;
 
-    const particleBox = document.getElementById("particles");
-    const neonPalette = ["#9d4edd", "#ff2a85", "#00f5d4", "#4cc9f0"];
-    for (let i = 0; i < 24; i++) {
-      const dot = document.createElement("div");
-      dot.className = "dot";
-      const size = Math.floor(Math.random() * 6) + 3;
-      dot.style.width = size + "px";
-      dot.style.height = size + "px";
-      dot.style.left = Math.random() * 100 + "%";
-      dot.style.background = neonPalette[i % neonPalette.length];
-      dot.style.boxShadow = `0 0 10px ${neonPalette[i % neonPalette.length]}`;
-      dot.style.animationDuration = (Math.random() * 9 + 8) + "s";
-      dot.style.animationDelay = (Math.random() * 7) + "s";
-      particleBox.appendChild(dot);
+    let selectedCategory = "All";
+    let uploadedImageData = "";
+    let carouselIndex = 0;
+    let carouselTimer = null;
+
+    const defaultApps = [
+      {
+        id: "app-1",
+        name: "JA Stream HD",
+        category: "Apps",
+        version: "v2.4",
+        image: "",
+        banner: "",
+        url: "https://t.me/JAprogrammer",
+        downloads: 1420,
+        createdAt: 1
+      },
+      {
+        id: "app-2",
+        name: "CapCut Pro Edit",
+        category: "Editing",
+        version: "v14.1",
+        image: "",
+        banner: "",
+        url: "https://t.me/JAprogrammer",
+        downloads: 2890,
+        createdAt: 2
+      },
+      {
+        id: "app-3",
+        name: "Hill Climb 2D",
+        category: "Gaming",
+        version: "v1.62",
+        image: "",
+        banner: "",
+        url: "https://t.me/jahidvioce",
+        downloads: 1940,
+        createdAt: 3
+      },
+      {
+        id: "app-4",
+        name: "Alight Motion Tool",
+        category: "Editing",
+        version: "v5.0",
+        image: "",
+        banner: "",
+        url: "https://t.me/JAprogrammer",
+        downloads: 1180,
+        createdAt: 4
+      }
+    ];
+
+    let storeBanners = {
+      tgUrl: "https://t.me/JAprogrammer",
+      officialApp: {
+        title: "JA App Hub Official App",
+        sub: "Android APK डाउनलोड करें • तेज़ और आसान एक्सेस",
+        url: "./JA-App-Hub.apk"
+      },
+      logoBanners: [
+        {
+          title: "Editing Hub",
+          sub: "Video & Photo Tools",
+          logo: "",
+          url: "https://t.me/JAprogrammer"
+        },
+        {
+          title: "Gaming Zone",
+          sub: "2D & Action Games",
+          logo: "",
+          url: "https://t.me/jahidvioce"
+        }
+      ]
+    };
+
+    let apps = [...defaultApps];
+    let notices = [
+      { sender: "ADMIN", text: "यहाँ Apps, Editing और Gaming के नए लिंक्स रोज़ अपडेट किए जाते हैं।" }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    if (window.gsap) {
-      gsap.from(".topbar, .hero, .official-apk-card, .notice-bar", {
-        y: 18,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power2.out"
-      });
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 2600);
     }
 
-    function showToast(text) {
-      const t = document.getElementById("toastBox");
-      t.textContent = text;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
+    window.dismissTopInstallStrip = function() {
+      const strip = document.getElementById("topInstallStrip");
+      if (strip) strip.classList.add("hidden");
+    };
 
-    function applyOfficialApkUrl(url) {
-      officialApkUrl = url || "./JA-App-Hub.apk";
-      const heroBtn = document.getElementById("heroApkDownloadBtn");
-      const cardBtn = document.getElementById("cardApkDownloadBtn");
-      const adminInput = document.getElementById("officialApkUrlInput");
+    function renderOfficialAppBanner() {
+      const off = storeBanners.officialApp || {};
+      const title = off.title || "JA App Hub Official App";
+      const url = off.url || "./JA-App-Hub.apk";
 
-      if (heroBtn) heroBtn.href = officialApkUrl;
-      if (cardBtn) cardBtn.href = officialApkUrl;
-      if (adminInput && !adminInput.value) adminInput.value = officialApkUrl;
-    }
+      const stripText = document.getElementById("stripAppText");
+      if (stripText) stripText.textContent = title;
 
-    onValue(settingsRef, (snapshot) => {
-      const val = snapshot.val();
-      if (val && typeof val === "string" && val.trim() !== "") {
-        applyOfficialApkUrl(val.trim());
+      const stripBtn = document.getElementById("stripDownloadBtn");
+      if (!stripBtn) return;
+
+      const isApk = url.toLowerCase().endsWith(".apk") || url.startsWith("./") || url.startsWith("/");
+      stripBtn.href = url;
+      if (isApk) {
+        stripBtn.setAttribute("download", "JA-App-Hub.apk");
       } else {
-        applyOfficialApkUrl("./JA-App-Hub.apk");
+        stripBtn.removeAttribute("download");
+      }
+    }
+
+    window.handleOfficialAppDownload = function(e) {
+      const stripBtn = document.getElementById("stripDownloadBtn");
+      const url = stripBtn ? stripBtn.href : "";
+      if (!url) {
+        e.preventDefault();
+        showToast("⚠ ऑफिशियल ऐप लिंक सेट नहीं है");
+        return;
+      }
+      showToast("⬇ Official App डाउनलोड शुरू हो रहा है...");
+    };
+
+    function getOrCreateUserId() {
+      let uid = localStorage.getItem("ja_user_id");
+      if (!uid) {
+        uid = "JA-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem("ja_user_id", uid);
+      }
+      document.getElementById("requestUserIdBox").textContent = uid;
+      document.getElementById("settingsUserIdBox").textContent = uid;
+      return uid;
+    }
+
+    window.copyUserId = async function() {
+      const uid = getOrCreateUserId();
+      try {
+        await navigator.clipboard.writeText(uid);
+      } catch (_) {}
+      showToast("✓ User ID कॉपी हो गई: " + uid);
+    };
+
+    window.setTheme = function(themeName) {
+      document.body.classList.remove("theme-gold-rich", "theme-light");
+      if (themeName === "gold-rich") {
+        document.body.classList.add("theme-gold-rich");
+      } else if (themeName === "light") {
+        document.body.classList.add("theme-light");
+      }
+      localStorage.setItem("ja_theme", themeName);
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === themeName);
+      });
+    };
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    };
+
+    window.toggleSearchBox = function() {
+      const box = document.getElementById("searchCollapse");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) {
+        document.getElementById("searchBox").focus();
+      }
+    };
+
+    window.selectCategory = function(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.cat === cat);
+      });
+      const labels = {
+        All: "All Items",
+        Apps: "📱 Apps",
+        Editing: "🎬 Editing",
+        Gaming: "🎮 Gaming",
+        Trending: "🔥 Trending"
+      };
+      document.getElementById("sectionHeading").textContent = labels[cat] || cat;
+      renderAppsGrid();
+    };
+
+    function renderLogoBanners() {
+      const tgBtn = document.getElementById("headerTgBtn");
+      tgBtn.href = storeBanners.tgUrl || "https://t.me/JAprogrammer";
+
+      renderOfficialAppBanner();
+
+      const lbList = Array.isArray(storeBanners.logoBanners) && storeBanners.logoBanners.length
+        ? storeBanners.logoBanners.slice(0, 2)
+        : [
+            { title: "Editing Hub", sub: "Video & Photo Tools", logo: "", url: "https://t.me/JAprogrammer" },
+            { title: "Gaming Zone", sub: "2D & Action Games", logo: "", url: "https://t.me/jahidvioce" }
+          ];
+
+      const grid = document.getElementById("logoBannersGrid");
+      grid.innerHTML = lbList.map((item, idx) => {
+        const title = escapeHtml(item.title || ("Banner " + (idx + 1)));
+        const sub = escapeHtml(item.sub || "Tap to open");
+        const initials = escapeHtml(title.slice(0, 2).toUpperCase());
+        const thumbHtml = item.logo
+          ? `<img src="${escapeHtml(item.logo)}" alt="${title}" onerror="this.style.display='none';this.parentElement.textContent='${initials}';" />`
+          : initials;
+        const safeUrl = escapeHtml(item.url || "https://t.me/JAprogrammer");
+        return `
+          <a class="logo-banner-slot" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
+            <div class="logo-banner-thumb">${thumbHtml}</div>
+            <div class="logo-banner-text">
+              <div class="logo-banner-title">${title}</div>
+              <div class="logo-banner-sub">${sub}</div>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderCarousel() {
+      if (!apps.length) return;
+      if (carouselIndex >= apps.length) carouselIndex = 0;
+      const current = apps[carouselIndex];
+
+      const bannerImg = document.getElementById("promoBannerImg");
+      if (current.banner) {
+        bannerImg.src = current.banner;
+        bannerImg.classList.add("show");
+      } else {
+        bannerImg.classList.remove("show");
+      }
+
+      const badge = document.getElementById("promoBadgeIcon");
+      const initials = (current.name || "JA").slice(0, 2).toUpperCase();
+      badge.innerHTML = current.image
+        ? `<img src="${escapeHtml(current.image)}" alt="${escapeHtml(current.name)}" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';" />`
+        : escapeHtml(initials);
+
+      document.getElementById("promoAppTitle").textContent = current.name || "Featured App";
+      document.getElementById("promoAppVer").textContent = `${current.category || "Apps"} • ${current.version || "Latest"}`;
+
+      const getBtn = document.getElementById("promoGetBtn");
+      getBtn.onclick = () => window.openLinkWithCountdown(encodeURIComponent(current.url || ""), current.name || "App");
+
+      const dotsWrap = document.getElementById("carouselDots");
+      dotsWrap.innerHTML = apps.slice(0, 8).map((_, i) => `
+        <button class="c-dot ${i === carouselIndex ? "active" : ""}" onclick="setCarouselSlide(${i})" aria-label="Slide ${i + 1}"></button>
+      `).join("");
+    }
+
+    window.setCarouselSlide = function(idx) {
+      carouselIndex = idx;
+      renderCarousel();
+      restartCarouselTimer();
+    };
+
+    function restartCarouselTimer() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        if (apps.length > 1) {
+          carouselIndex = (carouselIndex + 1) % Math.min(apps.length, 8);
+          renderCarousel();
+        }
+      }, 4000);
+    }
+
+    window.renderAppsGrid = function() {
+      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      let filtered = apps.filter(item => {
+        const matchSearch = (item.name || "").toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q);
+        if (!matchSearch) return false;
+        if (selectedCategory === "All") return true;
+        if (selectedCategory === "Trending") return (item.downloads || 0) >= 1200;
+        return (item.category || "Apps").toLowerCase() === selectedCategory.toLowerCase();
+      });
+
+      document.getElementById("appCounter").textContent = filtered.length + " items";
+      const grid = document.getElementById("appsGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="box-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">कोई आइटम नहीं मिला।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const safeName = escapeHtml(item.name || "App");
+        const safeCat = escapeHtml(item.category || "Apps");
+        const safeVer = escapeHtml(item.version || "v1.0");
+        const initials = escapeHtml((item.name || "JA").slice(0, 2).toUpperCase());
+        const dlCount = Number(item.downloads || 0).toLocaleString();
+        const encodedUrl = encodeURIComponent(item.url || "");
+
+        const iconHtml = item.image
+          ? `<img src="${escapeHtml(item.image)}" alt="${safeName}" onerror="this.style.display='none';this.parentElement.textContent='${initials}';" />`
+          : initials;
+
+        const delHtml = isAdminLoggedIn
+          ? `<button class="btn-card-del" data-action="delete" data-id="${escapeHtml(item.id)}">✕</button>`
+          : "";
+
+        return `
+          <article class="store-card">
+            <div class="store-icon">${iconHtml}</div>
+            <div class="store-app-name">${safeName}</div>
+            <span class="store-cat-tag">${safeCat}</span>
+            <span class="store-ver-pill">${safeVer}</span>
+            <div class="store-downloads">↓ ${dlCount}</div>
+            <div class="store-card-btns">
+              <button class="btn-card-get" data-action="open" data-url="${encodedUrl}" data-name="${safeName}">GET</button>
+              ${delHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    document.getElementById("appsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      if (btn.dataset.action === "open") {
+        window.openLinkWithCountdown(btn.dataset.url, btn.dataset.name);
+      } else if (btn.dataset.action === "delete") {
+        window.deleteApp(btn.dataset.id);
       }
     });
 
-    window.handleOfficialApkClick = function(e) {
-      showToast("⬇ JA App Hub APK डाउनलोड शुरू हो रहा है...");
-    };
+    let pendingUrl = "";
+    let countdownTimer = null;
 
-    window.saveOfficialApkUrl = async function() {
-      if (!isAdminLoggedIn) return;
-      const input = document.getElementById("officialApkUrlInput");
-      const newUrl = input.value.trim();
-      if (!newUrl) {
-        alert("कृपया APK फ़ाइल का नाम (जैसे ./JA-App-Hub.apk) या पूरा लिंक डालें।");
+    window.openLinkWithCountdown = function(encodedUrl, title) {
+      pendingUrl = decodeURIComponent(encodedUrl || "");
+      if (!pendingUrl) {
+        showToast("⚠ लिंक उपलब्ध नहीं है");
         return;
       }
-      const btn = document.getElementById("saveOfficialApkBtn");
-      btn.textContent = "Updating...";
-      btn.disabled = true;
-      try {
-        await set(settingsRef, newUrl);
-        applyOfficialApkUrl(newUrl);
-        showToast("✓ Official App डाउनलोड लिंक अपडेट हो गया!");
-      } catch (err) {
-        alert("Error: " + err.message);
-      } finally {
-        btn.textContent = "Update Official App Link";
-        btn.disabled = false;
-      }
-    };
-
-    // Secret 5-Tap Logo Unlock for Admin Login
-    let logoTapCount = 0;
-    let logoTapResetTimer = null;
-    let isAdminButtonUnlocked = false;
-
-    window.handleLogoTap = function() {
-      if (isAdminLoggedIn || isAdminButtonUnlocked) {
-        if (!isAdminLoggedIn) {
-          window.openAdminModal();
-        }
-        return;
-      }
-
-      logoTapCount += 1;
-      clearTimeout(logoTapResetTimer);
-      logoTapResetTimer = setTimeout(() => {
-        logoTapCount = 0;
-      }, 2500);
-
-      if (logoTapCount >= 5) {
-        logoTapCount = 0;
-        isAdminButtonUnlocked = true;
-        const adminBtn = document.getElementById("adminLoginBtn");
-        adminBtn.classList.add("unlocked");
-        showToast("🔓 Admin Login अनलॉक हो गया!");
-        window.openAdminModal();
-      }
-    };
-
-    // 10-Second Ad Gate Logic
-    let pendingTargetUrl = "";
-    let adCountdownTimer = null;
-
-    window.openLinkWithCountdown = function(encodedUrl, appName) {
-      pendingTargetUrl = decodeURIComponent(encodedUrl);
-      if (!pendingTargetUrl) return;
-
-      clearInterval(adCountdownTimer);
-      let remaining = AD_CONFIG.seconds;
-
-      document.getElementById("adTargetAppName").textContent = appName || "Application Link";
-      document.getElementById("adSponsorTitle").textContent = AD_CONFIG.sponsorTitle;
-      document.getElementById("adSponsorDesc").textContent = AD_CONFIG.sponsorDesc;
-      document.getElementById("adSponsorBox").href = AD_CONFIG.sponsorUrl;
-
-      const bannerImg = document.getElementById("adBannerImg");
-      if (AD_CONFIG.bannerImageUrl) {
-        bannerImg.src = AD_CONFIG.bannerImageUrl;
-        bannerImg.style.display = "block";
-      } else {
-        bannerImg.style.display = "none";
-      }
-
+      clearInterval(countdownTimer);
+      let rem = 10;
+      document.getElementById("adTargetName").textContent = title || "Link";
       const badge = document.getElementById("adCountdownBadge");
       const btn = document.getElementById("continueLinkBtn");
-
-      badge.textContent = `⏳ ${remaining} सेकंड प्रतीक्षा करें...`;
+      badge.textContent = `⏳ ${rem} सेकंड प्रतीक्षा करें...`;
       btn.disabled = true;
-      btn.textContent = `${remaining}s में लिंक खुलेगा...`;
-
+      btn.textContent = `${rem}s में लिंक खुलेगा...`;
       document.getElementById("adGateModal").classList.add("open");
 
-      adCountdownTimer = setInterval(() => {
-        remaining -= 1;
-        if (remaining > 0) {
-          badge.textContent = `⏳ ${remaining} सेकंड प्रतीक्षा करें...`;
-          btn.textContent = `${remaining}s में लिंक खुलेगा...`;
+      countdownTimer = setInterval(() => {
+        rem -= 1;
+        if (rem > 0) {
+          badge.textContent = `⏳ ${rem} सेकंड प्रतीक्षा करें...`;
+          btn.textContent = `${rem}s में लिंक खुलेगा...`;
         } else {
-          clearInterval(adCountdownTimer);
-          badge.textContent = "✓ 10 सेकंड पूरे हो गए!";
+          clearInterval(countdownTimer);
+          badge.textContent = "✓ लिंक तैयार है!";
           btn.disabled = false;
           btn.textContent = "↗ अब लिंक खोलें";
         }
@@ -1060,165 +1711,144 @@
     };
 
     window.closeAdGateModal = function() {
-      clearInterval(adCountdownTimer);
-      pendingTargetUrl = "";
+      clearInterval(countdownTimer);
+      pendingUrl = "";
       document.getElementById("adGateModal").classList.remove("open");
     };
 
     window.proceedToTargetLink = function() {
-      if (!pendingTargetUrl) return;
-      const finalUrl = pendingTargetUrl;
+      if (!pendingUrl) return;
+      const u = pendingUrl;
       window.closeAdGateModal();
-      window.open(finalUrl, "_blank", "noopener,noreferrer");
+      window.open(u, "_blank", "noopener,noreferrer");
     };
 
-    // Share Website or Specific App Card
-    async function triggerShare(title, text, url) {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, text, url });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
+    // 5-Tap Secret Admin Unlock on Logo
+    window.handleLogoTap = function() {
+      if (isAdminLoggedIn || isAdminButtonUnlocked) {
+        if (!isAdminLoggedIn) window.openAdminModal();
+        return;
       }
-      document.getElementById("shareModalTitle").textContent = title;
-      document.getElementById("shareLinkBox").value = url;
-      const encodedMsg = encodeURIComponent(text + "\n" + url);
-      document.getElementById("waShareBtn").href = "https://wa.me/?text=" + encodedMsg;
-      document.getElementById("tgShareBtn").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
-      document.getElementById("shareModal").classList.add("open");
-    }
-
-    window.shareWebsite = function() {
-      const siteUrl = window.location.href.split("#")[0];
-      triggerShare(
-        "JA APP HUB — Daily Application Link Portal",
-        "यहाँ सभी Android Applications के ताज़ा लिंक देखें और हमारा ऑफिशियल ऐप डाउनलोड करें:",
-        siteUrl
-      );
+      logoTapCount += 1;
+      clearTimeout(logoTapResetTimer);
+      logoTapResetTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        isAdminButtonUnlocked = true;
+        document.getElementById("adminLoginBtn").classList.add("unlocked");
+        showToast("🔓 Admin Login अनलॉक!");
+        window.openAdminModal();
+      }
     };
 
-    window.shareAppCard = function(appName) {
-      const baseUrl = window.location.href.split("#")[0];
-      const shareUrl = baseUrl + "?app=" + encodeURIComponent(appName);
-      triggerShare(
-        appName + " — JA APP HUB",
-        appName + " Android Application का ताज़ा लिंक यहाँ देखें:",
-        shareUrl
-      );
-    };
-
-    window.closeShareModal = function() {
-      document.getElementById("shareModal").classList.remove("open");
-    };
-
-    window.copyShareLink = async function() {
-      const box = document.getElementById("shareLinkBox");
-      box.select();
-      try {
-        await navigator.clipboard.writeText(box.value);
-      } catch (e) {
-        document.execCommand("copy");
-      }
-      showToast("✓ लिंक कॉपी हो गया! अब कहीं भी शेयर करें");
-      window.closeShareModal();
-    };
-
-    const defaultApps = [
-      {
-        id: "app-1",
-        name: "CapCut Pro",
-        image: "",
-        url: "https://t.me/JAprogrammer",
-        createdAt: 1
-      },
-      {
-        id: "app-2",
-        name: "MX Stream HD",
-        image: "",
-        url: "https://t.me/jahidvioce",
-        createdAt: 2
-      }
-    ];
-
-    let apps = [];
-    let uploadedImageData = "";
-    let isFirebaseConnected = false;
-
-    const ADMIN_PASS = "1to@dZa8";
-    let isAdminLoggedIn = false;
-
-    let adminNotices = [
-      { sender: "ADMIN", text: "सभी एप्लीकेशन लिंक्स रोज़ यहाँ अपडेट किए जाते हैं।" }
-    ];
-
-    onValue(appsRef, (snapshot) => {
-      isFirebaseConnected = true;
-      const data = snapshot.val();
-      if (data) {
-        apps = Object.keys(data).map(key => ({
-          id: key,
-          ...data[key]
-        })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      } else {
-        defaultApps.forEach(item => {
-          set(ref(db, "apps/" + item.id), item);
-        });
-        apps = [...defaultApps];
-      }
-      refreshStatusText();
-      window.renderApps();
-    }, (error) => {
-      console.error("Firebase read error:", error);
-      document.getElementById("sessionStatus").textContent = "● Offline / Rules Check";
-      apps = [...defaultApps];
-      window.renderApps();
-    });
-
-    onValue(noticesRef, (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        adminNotices = Object.values(data);
-      }
-      renderNotices();
-    });
-
-    function refreshStatusText() {
-      const statusText = document.getElementById("sessionStatus");
+    window.openAdminModal = function() {
       if (isAdminLoggedIn) {
-        statusText.textContent = "● ADMIN MODE • LIVE SYNC";
-      } else {
-        statusText.textContent = isFirebaseConnected ? "● LIVE CLOUD • ONLINE" : "● View Only • LIVE";
+        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        return;
       }
-    }
+      document.getElementById("adminModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminEmailInput").focus(), 60);
+    };
+
+    window.closeAdminModal = function() {
+      document.getElementById("adminModal").classList.remove("open");
+    };
 
     function refreshAdminUI() {
-      const adminBtn = document.getElementById("adminLoginBtn");
-      const adminPanel = document.getElementById("adminPanel");
+      const btn = document.getElementById("adminLoginBtn");
+      const panel = document.getElementById("adminPanel");
       const noticeForm = document.getElementById("adminNoticeForm");
-      const visitorNote = document.getElementById("visitorNote");
+      const emailBadge = document.getElementById("adminEmailBadge");
 
-      if (isAdminLoggedIn) {
-        adminBtn.textContent = "Admin Active";
-        adminBtn.classList.add("unlocked", "active");
-        adminPanel.classList.add("open");
-        noticeForm.classList.add("show");
-        visitorNote.style.display = "none";
-        document.getElementById("officialApkUrlInput").value = officialApkUrl;
+      if (isAdminLoggedIn && auth.currentUser) {
+        btn.textContent = "Admin Active";
+        btn.classList.add("unlocked", "active");
+        panel.classList.add("open");
+        noticeForm.style.display = "block";
+        emailBadge.textContent = currentAdminEmail ? ("✓ " + currentAdminEmail) : "";
+        const off = storeBanners.officialApp || {};
+        if (document.getElementById("offAppTitleInput")) document.getElementById("offAppTitleInput").value = off.title || "JA App Hub Official App";
+        if (document.getElementById("offAppSubInput")) document.getElementById("offAppSubInput").value = off.sub || "Android APK डाउनलोड करें • तेज़ और आसान एक्सेस";
+        if (document.getElementById("offAppUrlInput")) document.getElementById("offAppUrlInput").value = off.url || "./JA-App-Hub.apk";
+        const lb1 = storeBanners.logoBanners?.[0] || {};
+        const lb2 = storeBanners.logoBanners?.[1] || {};
+        document.getElementById("lb1Title").value = lb1.title || "";
+        document.getElementById("lb1Sub").value = lb1.sub || "";
+        document.getElementById("lb1Logo").value = lb1.logo || "";
+        document.getElementById("lb1Url").value = lb1.url || "";
+        document.getElementById("lb2Title").value = lb2.title || "";
+        document.getElementById("lb2Sub").value = lb2.sub || "";
+        document.getElementById("lb2Logo").value = lb2.logo || "";
+        document.getElementById("lb2Url").value = lb2.url || "";
+        document.getElementById("tgChannelInput").value = storeBanners.tgUrl || "https://t.me/JAprogrammer";
       } else {
-        adminBtn.textContent = "Admin Login";
-        adminBtn.classList.remove("active");
-        if (!isAdminButtonUnlocked) {
-          adminBtn.classList.remove("unlocked");
-        }
-        adminPanel.classList.remove("open");
-        noticeForm.classList.remove("show");
-        visitorNote.style.display = "block";
+        btn.textContent = "Admin";
+        btn.classList.remove("active");
+        if (!isAdminButtonUnlocked) btn.classList.remove("unlocked");
+        panel.classList.remove("open");
+        noticeForm.style.display = "none";
+        emailBadge.textContent = "";
       }
-      refreshStatusText();
-      window.renderApps();
+      renderAppsGrid();
     }
+
+    // Pure Firebase Authentication Sign-In ONLY
+    window.loginAdmin = async function() {
+      const emailInput = document.getElementById("adminEmailInput").value.trim();
+      const passInput = document.getElementById("adminPassInput").value;
+      const submitBtn = document.getElementById("adminLoginSubmitBtn");
+
+      if (!emailInput || !passInput) {
+        alert("कृपया Firebase ईमेल और पासवर्ड दर्ज करें।");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, emailInput, passInput);
+        isAdminLoggedIn = true;
+        currentAdminEmail = cred.user?.email || emailInput;
+        document.getElementById("adminEmailInput").value = "";
+        document.getElementById("adminPassInput").value = "";
+        window.closeAdminModal();
+        refreshAdminUI();
+        showToast("✓ Firebase Admin Login सफल!");
+      } catch (err) {
+        let msg = "लॉगिन विफल: गलत ईमेल या पासवर्ड।";
+        if (err && err.code === "auth/too-many-requests") {
+          msg = "बहुत बार गलत प्रयास हुए। कृपया थोड़ी देर बाद फिर कोशिश करें।";
+        } else if (err && err.code === "auth/network-request-failed") {
+          msg = "इंटरनेट कनेक्शन चेक करें।";
+        }
+        alert(msg);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    };
+
+    window.logoutAdmin = async function() {
+      await signOut(auth);
+      isAdminLoggedIn = false;
+      currentAdminEmail = "";
+      isAdminButtonUnlocked = false;
+      refreshAdminUI();
+      showToast("🔒 Admin Logout हो गया");
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        isAdminLoggedIn = true;
+        currentAdminEmail = user.email || "";
+        isAdminButtonUnlocked = true;
+      } else {
+        isAdminLoggedIn = false;
+        currentAdminEmail = "";
+      }
+      refreshAdminUI();
+    });
 
     window.handleImageFile = function(event) {
       const file = event.target.files[0];
@@ -1229,21 +1859,12 @@
         img.onload = function() {
           const canvas = document.createElement("canvas");
           const maxSize = 180;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSize) {
-            h = Math.round((h * maxSize) / w);
-            w = maxSize;
-          } else if (h > maxSize) {
-            w = Math.round((w * maxSize) / h);
-            h = maxSize;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           uploadedImageData = canvas.toDataURL("image/webp", 0.82);
-
           const prev = document.getElementById("imgPreview");
           prev.src = uploadedImageData;
           prev.classList.add("show");
@@ -1255,192 +1876,223 @@
     };
 
     window.previewUrlImage = function() {
-      const urlVal = document.getElementById("appImageUrl").value.trim();
+      const val = document.getElementById("appImageUrl").value.trim();
       const prev = document.getElementById("imgPreview");
-      if (urlVal) {
-        prev.src = urlVal;
+      if (val) {
+        prev.src = val;
         prev.classList.add("show");
-        document.getElementById("previewLabel").textContent = "इमेज URL प्रीव्यू ✓";
       } else if (!uploadedImageData) {
         prev.classList.remove("show");
-        document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
       }
     };
 
     window.saveNewApp = async function() {
-      if (!isAdminLoggedIn) {
-        alert("पहले Admin Login करें।");
+      if (!isAdminLoggedIn || !auth.currentUser) {
+        alert("पहले Firebase Admin से लॉगिन करें।");
+        return;
+      }
+      const name = document.getElementById("appNameInput").value.trim();
+      const category = document.getElementById("appCategoryInput").value;
+      const version = document.getElementById("appVersionInput").value.trim() || "Latest";
+      const iconUrl = document.getElementById("appImageUrl").value.trim();
+      const bannerUrl = document.getElementById("appBannerUrlInput").value.trim();
+      const linkUrl = document.getElementById("appLinkInput").value.trim();
+
+      if (!name || !linkUrl) {
+        alert("कृपया नाम और लिंक दोनों डालें।");
         return;
       }
 
-      const nameVal = document.getElementById("appNameInput").value.trim();
-      const urlImageVal = document.getElementById("appImageUrl").value.trim();
-      const linkVal = document.getElementById("appLinkInput").value.trim();
-
-      if (!nameVal) {
-        alert("कृपया एप्लीकेशन का नाम लिखें।");
-        return;
-      }
-      if (!linkVal) {
-        alert("कृपया एप्लीकेशन का लिंक डालें।");
-        return;
-      }
-
-      const saveBtn = document.getElementById("saveAppBtn");
-      saveBtn.textContent = "Publishing...";
-      saveBtn.disabled = true;
+      const btn = document.getElementById("saveAppBtn");
+      btn.textContent = "Saving...";
+      btn.disabled = true;
 
       try {
-        const existingApp = apps.find(a => a.name.toLowerCase() === nameVal.toLowerCase());
-        const targetId = existingApp ? existingApp.id : ("app-" + Date.now());
-        const finalImage = uploadedImageData || urlImageVal || (existingApp ? existingApp.image : "") || "";
-
-        await set(ref(db, "apps/" + targetId), {
-          id: targetId,
-          name: nameVal,
-          image: finalImage,
-          url: linkVal,
+        const id = "app-" + Date.now();
+        await set(ref(db, "apps/" + id), {
+          id,
+          name,
+          category,
+          version,
+          image: uploadedImageData || iconUrl || "",
+          banner: bannerUrl || "",
+          url: linkUrl,
+          downloads: 1,
           createdAt: Date.now()
         });
-
         document.getElementById("appNameInput").value = "";
+        document.getElementById("appVersionInput").value = "";
         document.getElementById("appImageFile").value = "";
         document.getElementById("appImageUrl").value = "";
+        document.getElementById("appBannerUrlInput").value = "";
         document.getElementById("appLinkInput").value = "";
         uploadedImageData = "";
         document.getElementById("imgPreview").classList.remove("show");
-        document.getElementById("previewLabel").textContent = "इमेज प्रीव्यू यहाँ दिखेगा";
-
-        showToast("✓ लाइव हो गया! अब सबके मोबाइल पर दिखेगा");
+        showToast("✓ लाइव हो गया!");
       } catch (err) {
-        alert("Firebase में सेव नहीं हो पाया। कृपया Realtime Database के Rules में read/write true चेक करें। Error: " + err.message);
+        alert("Database Permission Error: " + err.message);
       } finally {
-        saveBtn.textContent = "Save & Publish Live";
-        saveBtn.disabled = false;
+        btn.textContent = "Save & Publish Live";
+        btn.disabled = false;
       }
     };
 
     window.deleteApp = async function(id) {
-      if (!isAdminLoggedIn) return;
+      if (!isAdminLoggedIn || !auth.currentUser) return;
       try {
         await remove(ref(db, "apps/" + id));
-        showToast("✓ ऐप हटा दिया गया");
+        showToast("✓ हटा दिया गया");
       } catch (err) {
-        alert("Delete error: " + err.message);
+        alert("Delete Error: " + err.message);
       }
     };
 
-    window.renderApps = function() {
-      const query = document.getElementById("searchBox").value.toLowerCase().trim();
-      const filtered = apps.filter(item => (item.name || "").toLowerCase().includes(query));
-
-      document.getElementById("appCounter").textContent = filtered.length + " Apps";
-      const container = document.getElementById("appsList");
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="visitor-note" style="text-align:center;">कोई एप्लीकेशन नहीं मिली।</div>`;
-        return;
+    window.saveLogoBanners = async function() {
+      if (!isAdminLoggedIn || !auth.currentUser) return;
+      const btn = document.getElementById("saveBannersBtn");
+      btn.textContent = "Saving...";
+      btn.disabled = true;
+      const payload = {
+        tgUrl: document.getElementById("tgChannelInput").value.trim() || "https://t.me/JAprogrammer",
+        officialApp: {
+          title: document.getElementById("offAppTitleInput").value.trim() || "JA App Hub Official App",
+          sub: document.getElementById("offAppSubInput").value.trim() || "Android APK डाउनलोड करें • तेज़ और आसान एक्सेस",
+          url: document.getElementById("offAppUrlInput").value.trim() || "./JA-App-Hub.apk"
+        },
+        logoBanners: [
+          {
+            title: document.getElementById("lb1Title").value.trim() || "Editing Hub",
+            sub: document.getElementById("lb1Sub").value.trim() || "Video & Photo Tools",
+            logo: document.getElementById("lb1Logo").value.trim() || "",
+            url: document.getElementById("lb1Url").value.trim() || "https://t.me/JAprogrammer"
+          },
+          {
+            title: document.getElementById("lb2Title").value.trim() || "Gaming Zone",
+            sub: document.getElementById("lb2Sub").value.trim() || "2D & Action Games",
+            logo: document.getElementById("lb2Logo").value.trim() || "",
+            url: document.getElementById("lb2Url").value.trim() || "https://t.me/jahidvioce"
+          }
+        ]
+      };
+      try {
+        await set(bannersRef, payload);
+        storeBanners = payload;
+        renderLogoBanners();
+        showToast("✓ Official App & Banners अपडेट हो गए!");
+      } catch (err) {
+        alert("Banner Save Error: " + err.message);
+      } finally {
+        btn.textContent = "Save Official App & Banners";
+        btn.disabled = false;
       }
-
-      container.innerHTML = filtered.map(app => {
-        const iconHtml = app.image
-          ? `<img src="${app.image}" alt="${app.name}" />`
-          : `${(app.name || "JA").slice(0, 2).toUpperCase()}`;
-
-        const deleteBtnHtml = isAdminLoggedIn
-          ? `<button class="btn-del" onclick="deleteApp('${app.id}')">Delete</button>`
-          : "";
-
-        const safeName = (app.name || "").replace(/'/g, "\'");
-        const encodedUrl = encodeURIComponent(app.url || "");
-
-        return `
-          <article class="app-card">
-            <div class="app-head">
-              <div class="app-logo">${iconHtml}</div>
-              <div>
-                <div class="app-name">${app.name}</div>
-                <div class="app-type-line">📱 Android Application</div>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="btn-link" onclick="openLinkWithCountdown('${encodedUrl}', '${safeName}')">↗ Get App Link</button>
-              <button class="btn-card-share" onclick="shareAppCard('${safeName}')">Share</button>
-              ${deleteBtnHtml}
-            </div>
-          </article>
-        `;
-      }).join("");
-    };
-
-    window.openAdminModal = function() {
-      if (isAdminLoggedIn) {
-        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-      document.getElementById("adminModal").classList.add("open");
-    };
-
-    window.closeAdminModal = function() {
-      document.getElementById("adminModal").classList.remove("open");
-    };
-
-    window.loginAdmin = function() {
-      const pass = document.getElementById("adminPassInput").value.trim();
-      if (pass === ADMIN_PASS) {
-        isAdminLoggedIn = true;
-        window.closeAdminModal();
-        refreshAdminUI();
-        document.getElementById("adminPassInput").value = "";
-        showToast("✓ Admin Login सफल!");
-      } else {
-        alert("गलत पासवर्ड!");
-      }
-    };
-
-    window.logoutAdmin = function() {
-      isAdminLoggedIn = false;
-      isAdminButtonUnlocked = false;
-      refreshAdminUI();
-      showToast("🔒 Admin छिपा दिया गया");
     };
 
     function renderNotices() {
-      const box = document.getElementById("chatFeed");
-      box.innerHTML = adminNotices.map(m => `
-        <div class="chat-item">
-          <div class="chat-sender">${m.sender || "ADMIN"}</div>
-          <div>${m.text}</div>
+      const box = document.getElementById("noticesList");
+      box.innerHTML = notices.map(n => `
+        <div class="notice-item">
+          <div style="font-size:0.7rem;font-weight:800;color:var(--accent);margin-bottom:2px;">${escapeHtml(n.sender || "ADMIN")}</div>
+          <div>${escapeHtml(n.text || "")}</div>
         </div>
       `).join("");
-      box.scrollTop = box.scrollHeight;
     }
 
     window.postAdminNotice = async function(e) {
       e.preventDefault();
-      if (!isAdminLoggedIn) return;
-      const input = document.getElementById("noticeInput");
-      const msgText = input.value.trim();
-      if (!msgText) return;
-
+      if (!isAdminLoggedIn || !auth.currentUser) return;
+      const inp = document.getElementById("noticeInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
       try {
-        await push(noticesRef, { sender: "ADMIN", text: msgText, createdAt: Date.now() });
-        input.value = "";
-        showToast("✓ नोटिस लाइव पोस्ट हो गया");
+        await push(noticesRef, { sender: "ADMIN", text: txt, createdAt: Date.now() });
+        inp.value = "";
+        showToast("✓ अपडेट पोस्ट हो गया");
       } catch (err) {
-        alert("Notice error: " + err.message);
+        alert("Notice Error: " + err.message);
       }
     };
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const sharedAppQuery = urlParams.get("app");
-    if (sharedAppQuery) {
-      document.getElementById("searchBox").value = sharedAppQuery;
-    }
+    window.submitAppRequest = async function(e) {
+      e.preventDefault();
+      const inp = document.getElementById("requestAppInput");
+      const appReq = inp.value.trim();
+      if (!appReq) return;
+      const uid = getOrCreateUserId();
+      try {
+        await push(requestsRef, { userId: uid, requestText: appReq, createdAt: Date.now() });
+        inp.value = "";
+        showToast("✓ Request भेज दी गई!");
+      } catch (_) {
+        showToast("✓ Request दर्ज कर ली गई!");
+      }
+    };
 
-    applyOfficialApkUrl("./JA-App-Hub.apk");
-    refreshAdminUI();
+    window.openShareModal = function() {
+      const siteUrl = window.location.href.split("#")[0];
+      document.getElementById("shareLinkBox").value = siteUrl;
+      const msg = encodeURIComponent("JA APP HUB — Apps, Editing & Gaming Portal:\n" + siteUrl);
+      document.getElementById("waShareBtn").href = "https://wa.me/?text=" + msg;
+      document.getElementById("tgShareBtn").href = "https://t.me/share/url?url=" + encodeURIComponent(siteUrl) + "&text=" + encodeURIComponent("JA APP HUB");
+      document.getElementById("shareModal").classList.add("open");
+    };
+
+    window.closeShareModal = function() {
+      document.getElementById("shareModal").classList.remove("open");
+    };
+
+    window.copyShareLink = async function() {
+      const box = document.getElementById("shareLinkBox");
+      box.select();
+      try { await navigator.clipboard.writeText(box.value); } catch (_) {}
+      showToast("✓ लिंक कॉपी हो गया!");
+      window.closeShareModal();
+    };
+
+    onValue(appsRef, (snap) => {
+      const val = snap.val();
+      if (val) {
+        apps = Object.keys(val).map(k => ({ id: k, ...val[k] })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } else {
+        apps = [...defaultApps];
+      }
+      renderCarousel();
+      renderAppsGrid();
+    }, () => {
+      apps = [...defaultApps];
+      renderCarousel();
+      renderAppsGrid();
+    });
+
+    onValue(noticesRef, (snap) => {
+      const val = snap.val();
+      if (val) {
+        notices = Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      renderNotices();
+    });
+
+    onValue(bannersRef, (snap) => {
+      const val = snap.val();
+      if (val) {
+        storeBanners = {
+          ...storeBanners,
+          ...val,
+          officialApp: {
+            ...(storeBanners.officialApp || {}),
+            ...(val.officialApp || {})
+          }
+        };
+      }
+      renderLogoBanners();
+    });
+
+    getOrCreateUserId();
+    window.setTheme(localStorage.getItem("ja_theme") || "dark");
+    renderLogoBanners();
+    renderCarousel();
+    renderAppsGrid();
     renderNotices();
+    restartCarouselTimer();
   </script>
 </body>
 </html>

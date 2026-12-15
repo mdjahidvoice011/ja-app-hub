@@ -60,97 +60,9 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
       overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    /* Top Sticky Install Strip (Like Image Top Banner) */
-    .top-install-strip {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      background: linear-gradient(90deg, #e11d48, #f43f5e, #fb7185);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .top-install-strip.hidden {
-      display: none;
-    }
-
-    .strip-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .strip-close-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(0, 0, 0, 0.2);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .strip-app-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: #ffffff;
-      color: #e11d48;
-      font-size: 0.78rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .strip-app-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .strip-text {
-      font-size: 0.82rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #ffffff;
-    }
-
-    .strip-dl-btn {
-      background: #ffffff;
-      color: #e11d48;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 900;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
     .wrap {
@@ -739,6 +651,17 @@
       cursor: pointer;
     }
 
+    .btn-card-edit {
+      background: rgba(0, 245, 212, 0.16);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      color: #5eead4;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .btn-card-del {
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.45);
@@ -867,6 +790,108 @@
       margin-bottom: 8px;
     }
 
+    /* Live Comments Section */
+    .comments-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .comments-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .comments-head h3 {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment-row-inputs {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .comment-row-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comment-input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: var(--accent);
+    }
+
+    .comments-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .comment-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .comment-time {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .comment-text {
+      font-size: 0.85rem;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
     /* Admin Panel */
     .admin-panel {
       display: none;
@@ -910,8 +935,9 @@
       border-top: 1px solid var(--border-subtle);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 8px;
+      padding: 7px 6px calc(18px + env(safe-area-inset-bottom, 10px));
       z-index: 45;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
     }
 
     .nav-btn {
@@ -1006,7 +1032,7 @@
 
     .toast {
       position: fixed;
-      bottom: 76px;
+      bottom: calc(96px + env(safe-area-inset-bottom, 10px));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: var(--bg-card);
@@ -1029,16 +1055,6 @@
   </style>
 </head>
 <body>
-  <!-- Top Sticky App Download Strip -->
-  <div class="top-install-strip" id="topInstallStrip">
-    <div class="strip-left">
-      <button class="strip-close-btn" type="button" onclick="dismissTopInstallStrip()" aria-label="Close">✕</button>
-      <div class="strip-app-icon" id="stripAppIcon">JA</div>
-      <div class="strip-text" id="stripAppText">JA App Hub — Official App डाउनलोड करें</div>
-    </div>
-    <a class="strip-dl-btn" id="stripDownloadBtn" href="./JA-App-Hub.apk" download="JA-App-Hub.apk" onclick="handleOfficialAppDownload(event)">Download</a>
-  </div>
-
   <div class="wrap">
     <!-- Top Header -->
     <header class="store-header">
@@ -1071,9 +1087,14 @@
     <!-- Admin Panel (Visible ONLY when signed in with Firebase Auth) -->
     <section class="admin-panel" id="adminPanel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <h3 style="margin-bottom:0;">🛠️ Admin Panel — Add / Edit App & Banners</h3>
+        <h3 style="margin-bottom:0;" id="appFormHeading">🛠️ Admin Panel — Add / Edit App & Banners</h3>
         <span id="adminEmailBadge" style="font-size:0.72rem;font-weight:800;color:var(--cyan);"></span>
       </div>
+
+      <div id="editModeNotice" style="display:none;background:rgba(0,245,212,0.12);border:1px solid rgba(0,245,212,0.45);border-radius:11px;padding:8px 10px;margin-bottom:10px;font-size:0.78rem;color:#5eead4;font-weight:700;">
+        ✏️ Edit Mode: आप इस ऐप का लिंक या जानकारी अपडेट कर रहे हैं (दोबारा आइकन अपलोड करने की ज़रूरत नहीं)
+      </div>
+      <input type="hidden" id="editingAppId" value="" />
 
       <label class="field-label" for="appNameInput">1. नाम (App / Editing / Game)</label>
       <input class="field" type="text" id="appNameInput" placeholder="जैसे: CapCut Pro, Hill Climb, Alight Motion" />
@@ -1089,7 +1110,7 @@
       <label class="field-label" for="appVersionInput">3. वर्ज़न / टैग (Version / Badge)</label>
       <input class="field" type="text" id="appVersionInput" placeholder="जैसे: v14.2 या Latest" />
 
-      <label class="field-label" for="appImageFile">4. आइकन इमेज (गैलरी से या नीचे URL)</label>
+      <label class="field-label" for="appImageFile">4. आइकन इमेज (Edit करते समय खाली छोड़ें तो पुरानी इमेज ही रहेगी)</label>
       <input class="field" type="file" id="appImageFile" accept="image/*" onchange="handleImageFile(event)" />
       <input class="field" type="url" id="appImageUrl" placeholder="Icon Image URL (https://...)" oninput="previewUrlImage()" />
 
@@ -1101,12 +1122,13 @@
       <label class="field-label" for="appBannerUrlInput">5. बैनर इमेज URL (Featured Banner के लिए — वैकल्पिक)</label>
       <input class="field" type="url" id="appBannerUrlInput" placeholder="Banner Image URL (https://...)" />
 
-      <label class="field-label" for="appLinkInput">6. डाउनलोड / लिंक URL</label>
+      <label class="field-label" for="appLinkInput">6. डाउनलोड / लिंक URL (यहाँ नया लिंक डालकर अपडेट करें)</label>
       <input class="field" type="url" id="appLinkInput" placeholder="https://..." />
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-yellow-full" style="flex:1;" id="saveAppBtn" onclick="saveNewApp()">Save & Publish Live</button>
-        <button class="btn-sec" onclick="logoutAdmin()">Logout</button>
+        <button class="btn-sec" id="cancelEditBtn" style="display:none;" type="button" onclick="cancelEditApp()">Cancel Edit</button>
+        <button class="btn-sec" type="button" onclick="logoutAdmin()">Logout</button>
       </div>
 
       <div class="admin-divider"></div>
@@ -1118,6 +1140,32 @@
       <input class="field" type="text" id="offAppSubInput" placeholder="Android APK • v1.0 • Direct Download" />
       <label class="field-label" for="offAppUrlInput">Official APK / Download Link (जैसे ./JA-App-Hub.apk या https://...)</label>
       <input class="field" type="text" id="offAppUrlInput" placeholder="./JA-App-Hub.apk या https://..." />
+
+      <div class="admin-divider"></div>
+
+      <h3>🖼️ Top Banner Upload (अलग से बैनर अपलोड करें)</h3>
+      <label class="field-label" for="bannerTitleInput">बैनर का नाम / टाइटल (Banner Title)</label>
+      <input class="field" type="text" id="bannerTitleInput" placeholder="जैसे: Mega Offer या New App Alert" />
+
+      <label class="field-label" for="bannerTagInput">बैनर टैग / सबटाइटल (Banner Tag)</label>
+      <input class="field" type="text" id="bannerTagInput" placeholder="जैसे: Promo • Special" />
+
+      <label class="field-label" for="bannerImageFile">बैनर इमेज अपलोड करें (गैलरी से या नीचे Banner Image URL)</label>
+      <input class="field" type="file" id="bannerImageFile" accept="image/*" onchange="handleBannerImageFile(event)" />
+      <input class="field" type="url" id="bannerImageUrlInput" placeholder="Banner Image URL (https://...)" oninput="previewBannerImage()" />
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img id="bannerImgPreview" class="img-preview" alt="Banner Preview" />
+        <span id="bannerPreviewLabel" style="font-size:0.76rem;color:var(--text-muted);">बैनर प्रीव्यू</span>
+      </div>
+
+      <label class="field-label" for="bannerTargetUrlInput">बैनर क्लिक लिंक (Banner Link)</label>
+      <input class="field" type="url" id="bannerTargetUrlInput" placeholder="https://..." />
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-yellow-full" style="flex:1;" id="addBannerBtn" onclick="addCustomBanner()">+ Add Top Banner Live</button>
+      </div>
+      <div id="adminBannersList" style="margin-bottom:12px;"></div>
 
       <div class="admin-divider"></div>
 
@@ -1175,6 +1223,26 @@
       </div>
 
       <div class="apps-grid" id="appsGrid"></div>
+
+      <!-- Visitor Comments Box -->
+      <section class="comments-card" id="commentsSection">
+        <div class="comments-head">
+          <h3>💬 Comments</h3>
+          <span class="count-chip" id="commentCounter">0 comments</span>
+        </div>
+
+        <form class="comment-form" id="commentForm" onsubmit="submitComment(event)">
+          <div class="comment-row-inputs">
+            <input class="comment-input" type="text" id="commentNameInput" maxlength="28" placeholder="आपका नाम (वैकल्पिक)" />
+            <input class="comment-input" type="text" id="commentTextInput" maxlength="260" placeholder="अपना कमेंट या फीडबैक लिखें..." required />
+          </div>
+          <button class="btn-yellow-full" type="submit" id="postCommentBtn">Post Comment</button>
+        </form>
+
+        <div class="comments-list" id="commentsList">
+          <div class="notice-item" style="text-align:center;color:var(--text-muted);">अभी कोई कमेंट नहीं है — पहला कमेंट लिखें!</div>
+        </div>
+      </section>
     </div>
 
     <!-- TAB 2: UPDATES -->
@@ -1283,6 +1351,33 @@
     </div>
   </div>
 
+  <!-- Quick Link Edit Modal -->
+  <div class="modal-bg" id="quickEditModal">
+    <div class="modal-card">
+      <h3>✏️ App / Link अपडेट करें</h3>
+      <p class="modal-sub" id="quickEditSub">बिना ऐप दोबारा अपलोड किए सीधा नया लिंक या वर्ज़न अपडेट करें:</p>
+      <input type="hidden" id="qeAppId" />
+      <label class="field-label" for="qeNameInput">App का नाम</label>
+      <input class="field" type="text" id="qeNameInput" placeholder="App Name" />
+      <label class="field-label" for="qeCategoryInput">Category</label>
+      <select class="field" id="qeCategoryInput">
+        <option value="Apps">Apps</option>
+        <option value="Editing">Editing</option>
+        <option value="Gaming">Gaming</option>
+        <option value="Trending">Trending</option>
+      </select>
+      <label class="field-label" for="qeVersionInput">Version / Tag</label>
+      <input class="field" type="text" id="qeVersionInput" placeholder="v1.0" />
+      <label class="field-label" for="qeUrlInput">नया लिंक (New Link URL)</label>
+      <input class="field" type="url" id="qeUrlInput" placeholder="https://..." />
+      <div class="modal-btns">
+        <button class="btn-sec" type="button" onclick="closeQuickEditModal()">Cancel</button>
+        <button class="btn-sec" type="button" onclick="openFullEditFromModal()">Full Edit (Image)</button>
+        <button class="btn-get-yellow" type="button" id="qeSaveBtn" onclick="saveQuickEdit()">Update Link</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Share Modal -->
   <div class="modal-bg" id="shareModal">
     <div class="modal-card">
@@ -1327,8 +1422,10 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
     const appsRef = ref(db, "apps");
+    const bannersListRef = ref(db, "banners");
     const noticesRef = ref(db, "notices");
     const requestsRef = ref(db, "requests");
+    const commentsRef = ref(db, "comments");
     const bannersRef = ref(db, "settings/storeBanners");
 
     let isAdminLoggedIn = false;
@@ -1339,8 +1436,29 @@
 
     let selectedCategory = "All";
     let uploadedImageData = "";
+    let uploadedBannerImageData = "";
     let carouselIndex = 0;
     let carouselTimer = null;
+    let customBanners = [
+      {
+        id: "banner-1",
+        title: "JA App Hub Official Banner",
+        tag: "Banner • Featured",
+        image: "",
+        banner: "",
+        url: "https://t.me/JAprogrammer",
+        createdAt: 1
+      },
+      {
+        id: "banner-2",
+        title: "Editing & Gaming Updates",
+        tag: "Banner • Daily",
+        image: "",
+        banner: "",
+        url: "https://t.me/jahidvioce",
+        createdAt: 2
+      }
+    ];
 
     const defaultApps = [
       {
@@ -1433,41 +1551,9 @@
       setTimeout(() => box.classList.remove("show"), 2600);
     }
 
-    window.dismissTopInstallStrip = function() {
-      const strip = document.getElementById("topInstallStrip");
-      if (strip) strip.classList.add("hidden");
-    };
-
     function renderOfficialAppBanner() {
-      const off = storeBanners.officialApp || {};
-      const title = off.title || "JA App Hub Official App";
-      const url = off.url || "./JA-App-Hub.apk";
-
-      const stripText = document.getElementById("stripAppText");
-      if (stripText) stripText.textContent = title;
-
-      const stripBtn = document.getElementById("stripDownloadBtn");
-      if (!stripBtn) return;
-
-      const isApk = url.toLowerCase().endsWith(".apk") || url.startsWith("./") || url.startsWith("/");
-      stripBtn.href = url;
-      if (isApk) {
-        stripBtn.setAttribute("download", "JA-App-Hub.apk");
-      } else {
-        stripBtn.removeAttribute("download");
-      }
+      // Top download strip removed as requested
     }
-
-    window.handleOfficialAppDownload = function(e) {
-      const stripBtn = document.getElementById("stripDownloadBtn");
-      const url = stripBtn ? stripBtn.href : "";
-      if (!url) {
-        e.preventDefault();
-        showToast("⚠ ऑफिशियल ऐप लिंक सेट नहीं है");
-        return;
-      }
-      showToast("⬇ Official App डाउनलोड शुरू हो रहा है...");
-    };
 
     function getOrCreateUserId() {
       let uid = localStorage.getItem("ja_user_id");
@@ -1533,6 +1619,8 @@
       };
       document.getElementById("sectionHeading").textContent = labels[cat] || cat;
       renderAppsGrid();
+      renderAdminBannersList();
+      renderComments();
     };
 
     function renderLogoBanners() {
@@ -1569,36 +1657,154 @@
       }).join("");
     }
 
+    function renderAdminBannersList() {
+      const box = document.getElementById("adminBannersList");
+      if (!box) return;
+      if (!isAdminLoggedIn || !customBanners.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = customBanners.map(b => `
+        <div class="notice-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="min-width:0;">
+            <div style="font-size:0.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(b.title || "Banner")}</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(b.url || "")}</div>
+          </div>
+          <button class="btn-card-del" type="button" onclick="deleteCustomBanner('${escapeHtml(b.id)}')">Delete</button>
+        </div>
+      `).join("");
+    }
+
     function renderCarousel() {
-      if (!apps.length) return;
-      if (carouselIndex >= apps.length) carouselIndex = 0;
-      const current = apps[carouselIndex];
+      const slides = customBanners.length ? customBanners : [];
+      if (!slides.length) return;
+      if (carouselIndex >= slides.length) carouselIndex = 0;
+      const current = slides[carouselIndex];
 
       const bannerImg = document.getElementById("promoBannerImg");
-      if (current.banner) {
-        bannerImg.src = current.banner;
+      const imgSrc = current.banner || current.image || "";
+      if (imgSrc) {
+        bannerImg.src = imgSrc;
         bannerImg.classList.add("show");
       } else {
         bannerImg.classList.remove("show");
       }
 
       const badge = document.getElementById("promoBadgeIcon");
-      const initials = (current.name || "JA").slice(0, 2).toUpperCase();
-      badge.innerHTML = current.image
-        ? `<img src="${escapeHtml(current.image)}" alt="${escapeHtml(current.name)}" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';" />`
+      const initials = (current.title || "JA").slice(0, 2).toUpperCase();
+      badge.innerHTML = imgSrc
+        ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(current.title)}" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';" />`
         : escapeHtml(initials);
 
-      document.getElementById("promoAppTitle").textContent = current.name || "Featured App";
-      document.getElementById("promoAppVer").textContent = `${current.category || "Apps"} • ${current.version || "Latest"}`;
+      document.getElementById("promoAppTitle").textContent = current.title || "Top Banner";
+      document.getElementById("promoAppVer").textContent = current.tag || "Banner";
 
       const getBtn = document.getElementById("promoGetBtn");
-      getBtn.onclick = () => window.openLinkWithCountdown(encodeURIComponent(current.url || ""), current.name || "App");
+      getBtn.textContent = "OPEN";
+      getBtn.onclick = () => window.openLinkWithCountdown(encodeURIComponent(current.url || ""), current.title || "Banner");
 
       const dotsWrap = document.getElementById("carouselDots");
-      dotsWrap.innerHTML = apps.slice(0, 8).map((_, i) => `
+      dotsWrap.innerHTML = slides.slice(0, 8).map((_, i) => `
         <button class="c-dot ${i === carouselIndex ? "active" : ""}" onclick="setCarouselSlide(${i})" aria-label="Slide ${i + 1}"></button>
       `).join("");
     }
+
+    window.handleBannerImageFile = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 480;
+          let w = img.width, h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          uploadedBannerImageData = canvas.toDataURL("image/webp", 0.8);
+          const prev = document.getElementById("bannerImgPreview");
+          prev.src = uploadedBannerImageData;
+          prev.classList.add("show");
+          document.getElementById("bannerPreviewLabel").textContent = "बैनर इमेज तैयार है ✓";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.previewBannerImage = function() {
+      const val = document.getElementById("bannerImageUrlInput").value.trim();
+      const prev = document.getElementById("bannerImgPreview");
+      if (val) {
+        prev.src = val;
+        prev.classList.add("show");
+      } else if (!uploadedBannerImageData) {
+        prev.classList.remove("show");
+      }
+    };
+
+    window.addCustomBanner = async function() {
+      if (!isAdminLoggedIn || !auth.currentUser) {
+        alert("पहले Firebase Admin से लॉगिन करें।");
+        return;
+      }
+      const title = document.getElementById("bannerTitleInput").value.trim();
+      const tag = document.getElementById("bannerTagInput").value.trim() || "Banner";
+      const urlInput = document.getElementById("bannerImageUrlInput").value.trim();
+      const targetUrl = document.getElementById("bannerTargetUrlInput").value.trim();
+      const finalImg = uploadedBannerImageData || urlInput || "";
+
+      if (!title || !targetUrl) {
+        alert("कृपया बैनर का नाम और लिंक दोनों डालें।");
+        return;
+      }
+
+      const btn = document.getElementById("addBannerBtn");
+      btn.textContent = "Adding Banner...";
+      btn.disabled = true;
+
+      try {
+        const id = "banner-" + Date.now();
+        await set(ref(db, "banners/" + id), {
+          id,
+          title,
+          tag,
+          image: finalImg,
+          banner: finalImg,
+          url: targetUrl,
+          createdAt: Date.now()
+        });
+        document.getElementById("bannerTitleInput").value = "";
+        document.getElementById("bannerTagInput").value = "";
+        document.getElementById("bannerImageFile").value = "";
+        document.getElementById("bannerImageUrlInput").value = "";
+        document.getElementById("bannerTargetUrlInput").value = "";
+        uploadedBannerImageData = "";
+        document.getElementById("bannerImgPreview").classList.remove("show");
+        document.getElementById("bannerPreviewLabel").textContent = "बैनर प्रीव्यू";
+        showToast("✓ नया बैनर लाइव हो गया!");
+      } catch (err) {
+        alert("Banner Error: " + err.message);
+      } finally {
+        btn.textContent = "+ Add Top Banner Live";
+        btn.disabled = false;
+      }
+    };
+
+    window.deleteCustomBanner = async function(id) {
+      if (!isAdminLoggedIn || !auth.currentUser) return;
+      try {
+        await remove(ref(db, "banners/" + id));
+        showToast("✓ बैनर हटा दिया गया");
+      } catch (err) {
+        alert("Delete Error: " + err.message);
+      }
+    };
 
     window.setCarouselSlide = function(idx) {
       carouselIndex = idx;
@@ -1609,8 +1815,8 @@
     function restartCarouselTimer() {
       clearInterval(carouselTimer);
       carouselTimer = setInterval(() => {
-        if (apps.length > 1) {
-          carouselIndex = (carouselIndex + 1) % Math.min(apps.length, 8);
+        if (customBanners.length > 1) {
+          carouselIndex = (carouselIndex + 1) % Math.min(customBanners.length, 8);
           renderCarousel();
         }
       }, 4000);
@@ -1647,8 +1853,9 @@
           ? `<img src="${escapeHtml(item.image)}" alt="${safeName}" onerror="this.style.display='none';this.parentElement.textContent='${initials}';" />`
           : initials;
 
-        const delHtml = isAdminLoggedIn
-          ? `<button class="btn-card-del" data-action="delete" data-id="${escapeHtml(item.id)}">✕</button>`
+        const adminBtnsHtml = isAdminLoggedIn
+          ? `<button class="btn-card-edit" data-action="edit" data-id="${escapeHtml(item.id)}" title="Edit Link">✎</button>
+             <button class="btn-card-del" data-action="delete" data-id="${escapeHtml(item.id)}" title="Delete">✕</button>`
           : "";
 
         return `
@@ -1660,7 +1867,7 @@
             <div class="store-downloads">↓ ${dlCount}</div>
             <div class="store-card-btns">
               <button class="btn-card-get" data-action="open" data-url="${encodedUrl}" data-name="${safeName}">GET</button>
-              ${delHtml}
+              ${adminBtnsHtml}
             </div>
           </article>
         `;
@@ -1672,6 +1879,8 @@
       if (!btn) return;
       if (btn.dataset.action === "open") {
         window.openLinkWithCountdown(btn.dataset.url, btn.dataset.name);
+      } else if (btn.dataset.action === "edit") {
+        window.openQuickEditModal(btn.dataset.id);
       } else if (btn.dataset.action === "delete") {
         window.deleteApp(btn.dataset.id);
       }
@@ -1886,11 +2095,128 @@
       }
     };
 
+    let editingExistingImage = "";
+
+    window.openQuickEditModal = function(id) {
+      if (!isAdminLoggedIn || !auth.currentUser) return;
+      const item = apps.find(a => a.id === id);
+      if (!item) return;
+      document.getElementById("qeAppId").value = item.id;
+      document.getElementById("qeNameInput").value = item.name || "";
+      document.getElementById("qeCategoryInput").value = item.category || "Apps";
+      document.getElementById("qeVersionInput").value = item.version || "Latest";
+      document.getElementById("qeUrlInput").value = item.url || "";
+      document.getElementById("quickEditModal").classList.add("open");
+      setTimeout(() => document.getElementById("qeUrlInput").focus(), 60);
+    };
+
+    window.closeQuickEditModal = function() {
+      document.getElementById("quickEditModal").classList.remove("open");
+    };
+
+    window.saveQuickEdit = async function() {
+      if (!isAdminLoggedIn || !auth.currentUser) return;
+      const id = document.getElementById("qeAppId").value;
+      const item = apps.find(a => a.id === id);
+      if (!item) return;
+
+      const name = document.getElementById("qeNameInput").value.trim();
+      const category = document.getElementById("qeCategoryInput").value;
+      const version = document.getElementById("qeVersionInput").value.trim() || "Latest";
+      const url = document.getElementById("qeUrlInput").value.trim();
+
+      if (!name || !url) {
+        alert("कृपया नाम और नया लिंक दोनों डालें।");
+        return;
+      }
+
+      const btn = document.getElementById("qeSaveBtn");
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        await set(ref(db, "apps/" + id), {
+          ...item,
+          id,
+          name,
+          category,
+          version,
+          url,
+          updatedAt: Date.now()
+        });
+        window.closeQuickEditModal();
+        showToast("✓ लिंक अपडेट हो गया!");
+      } catch (err) {
+        alert("Update Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Link";
+      }
+    };
+
+    window.openFullEditFromModal = function() {
+      const id = document.getElementById("qeAppId").value;
+      window.closeQuickEditModal();
+      window.startFullEditApp(id);
+    };
+
+    window.startFullEditApp = function(id) {
+      if (!isAdminLoggedIn || !auth.currentUser) return;
+      const item = apps.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById("editingAppId").value = item.id;
+      document.getElementById("appNameInput").value = item.name || "";
+      document.getElementById("appCategoryInput").value = item.category || "Apps";
+      document.getElementById("appVersionInput").value = item.version || "";
+      document.getElementById("appImageFile").value = "";
+      document.getElementById("appImageUrl").value = (item.image && !item.image.startsWith("data:")) ? item.image : "";
+      document.getElementById("appBannerUrlInput").value = item.banner || "";
+      document.getElementById("appLinkInput").value = item.url || "";
+      uploadedImageData = "";
+      editingExistingImage = item.image || "";
+
+      const prev = document.getElementById("imgPreview");
+      if (editingExistingImage) {
+        prev.src = editingExistingImage;
+        prev.classList.add("show");
+        document.getElementById("previewLabel").textContent = "मौजूदा आइकन सुरक्षित है ✓";
+      } else {
+        prev.classList.remove("show");
+        document.getElementById("previewLabel").textContent = "आइकन प्रीव्यू";
+      }
+
+      document.getElementById("editModeNotice").style.display = "block";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("saveAppBtn").textContent = "Update App & Link Live";
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.cancelEditApp = function() {
+      document.getElementById("editingAppId").value = "";
+      document.getElementById("appNameInput").value = "";
+      document.getElementById("appVersionInput").value = "";
+      document.getElementById("appImageFile").value = "";
+      document.getElementById("appImageUrl").value = "";
+      document.getElementById("appBannerUrlInput").value = "";
+      document.getElementById("appLinkInput").value = "";
+      uploadedImageData = "";
+      editingExistingImage = "";
+      document.getElementById("imgPreview").classList.remove("show");
+      document.getElementById("previewLabel").textContent = "आइकन प्रीव्यू";
+      document.getElementById("editModeNotice").style.display = "none";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("saveAppBtn").textContent = "Save & Publish Live";
+    };
+
     window.saveNewApp = async function() {
       if (!isAdminLoggedIn || !auth.currentUser) {
         alert("पहले Firebase Admin से लॉगिन करें।");
         return;
       }
+      const editId = document.getElementById("editingAppId").value.trim();
+      const existingItem = editId ? apps.find(a => a.id === editId) : null;
+
       const name = document.getElementById("appNameInput").value.trim();
       const category = document.getElementById("appCategoryInput").value;
       const version = document.getElementById("appVersionInput").value.trim() || "Latest";
@@ -1904,31 +2230,27 @@
       }
 
       const btn = document.getElementById("saveAppBtn");
-      btn.textContent = "Saving...";
+      btn.textContent = editId ? "Updating..." : "Saving...";
       btn.disabled = true;
 
       try {
-        const id = "app-" + Date.now();
+        const id = editId || ("app-" + Date.now());
+        const finalImage = uploadedImageData || iconUrl || (existingItem ? (existingItem.image || "") : editingExistingImage) || "";
+
         await set(ref(db, "apps/" + id), {
           id,
           name,
           category,
           version,
-          image: uploadedImageData || iconUrl || "",
+          image: finalImage,
           banner: bannerUrl || "",
           url: linkUrl,
-          downloads: 1,
-          createdAt: Date.now()
+          downloads: existingItem ? (existingItem.downloads || 1) : 1,
+          createdAt: existingItem ? (existingItem.createdAt || Date.now()) : Date.now(),
+          updatedAt: Date.now()
         });
-        document.getElementById("appNameInput").value = "";
-        document.getElementById("appVersionInput").value = "";
-        document.getElementById("appImageFile").value = "";
-        document.getElementById("appImageUrl").value = "";
-        document.getElementById("appBannerUrlInput").value = "";
-        document.getElementById("appLinkInput").value = "";
-        uploadedImageData = "";
-        document.getElementById("imgPreview").classList.remove("show");
-        showToast("✓ लाइव हो गया!");
+        window.cancelEditApp();
+        showToast(editId ? "✓ ऐप और लिंक अपडेट हो गए!" : "✓ लाइव हो गया!");
       } catch (err) {
         alert("Database Permission Error: " + err.message);
       } finally {
@@ -1957,7 +2279,7 @@
         officialApp: {
           title: document.getElementById("offAppTitleInput").value.trim() || "JA App Hub Official App",
           sub: document.getElementById("offAppSubInput").value.trim() || "Android APK डाउनलोड करें • तेज़ और आसान एक्सेस",
-          url: document.getElementById("offAppUrlInput").value.trim() || "./JA App Hub_1.0.apk"
+          url: document.getElementById("offAppUrlInput").value.trim() || "./JA-App-Hub.apk"
         },
         logoBanners: [
           {
@@ -1970,7 +2292,7 @@
             title: document.getElementById("lb2Title").value.trim() || "Gaming Zone",
             sub: document.getElementById("lb2Sub").value.trim() || "2D & Action Games",
             logo: document.getElementById("lb2Logo").value.trim() || "",
-            url: document.getElementById("lb2Url").value.trim() || "https://whatsapp.com/channel/0029Vb7ckbVLI8YUlI4rTQ2W"
+            url: document.getElementById("lb2Url").value.trim() || "https://t.me/jahidvioce"
           }
         ]
       };
@@ -2055,12 +2377,19 @@
       } else {
         apps = [...defaultApps];
       }
-      renderCarousel();
       renderAppsGrid();
     }, () => {
       apps = [...defaultApps];
-      renderCarousel();
       renderAppsGrid();
+    });
+
+    onValue(bannersListRef, (snap) => {
+      const val = snap.val();
+      if (val) {
+        customBanners = Object.keys(val).map(k => ({ id: k, ...val[k] })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      renderCarousel();
+      renderAdminBannersList();
     });
 
     onValue(noticesRef, (snap) => {
@@ -2086,7 +2415,128 @@
       renderLogoBanners();
     });
 
-    getOrCreateUserId();
+    let commentsList = [];
+    let lastCommentAt = 0;
+
+    function formatCommentTime(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleString("hi-IN", {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderComments() {
+      const listEl = document.getElementById("commentsList");
+      const counterEl = document.getElementById("commentCounter");
+      if (!listEl || !counterEl) return;
+
+      counterEl.textContent = commentsList.length + (commentsList.length === 1 ? " comment" : " comments");
+
+      if (!commentsList.length) {
+        listEl.innerHTML = `<div class="notice-item" style="text-align:center;color:var(--text-muted);">अभी कोई कमेंट नहीं है — पहला कमेंट लिखें!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = commentsList.map(c => {
+        const author = escapeHtml((c.name || "").trim() || "Visitor");
+        const text = escapeHtml(c.text || "");
+        const timeStr = escapeHtml(formatCommentTime(c.createdAt));
+        const delBtn = (isAdminLoggedIn && auth.currentUser && c.id)
+          ? `<button class="btn-card-del" type="button" onclick="deleteComment('${escapeHtml(c.id)}')">✕</button>`
+          : "";
+
+        return `
+          <div class="comment-item">
+            <div style="min-width:0;flex:1;">
+              <div class="comment-meta">
+                <span class="comment-author">${author}</span>
+                ${timeStr ? `<span class="comment-time">• ${timeStr}</span>` : ""}
+              </div>
+              <div class="comment-text">${text}</div>
+            </div>
+            ${delBtn}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.submitComment = async function(e) {
+      e.preventDefault();
+      const nameInp = document.getElementById("commentNameInput");
+      const textInp = document.getElementById("commentTextInput");
+      const btn = document.getElementById("postCommentBtn");
+
+      const authorName = (nameInp.value || "").trim().slice(0, 28) || "Visitor";
+      const commentText = (textInp.value || "").trim().slice(0, 260);
+
+      if (!commentText) {
+        alert("कृपया कमेंट लिखें।");
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastCommentAt < 4000) {
+        showToast("⏳ कृपया कुछ सेकंड बाद कमेंट करें");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Posting...";
+
+      const newComment = {
+        name: authorName,
+        text: commentText,
+        createdAt: now
+      };
+
+      try {
+        await push(commentsRef, newComment);
+        lastCommentAt = Date.now();
+        textInp.value = "";
+        showToast("✓ कमेंट पोस्ट हो गया!");
+      } catch (err) {
+        commentsList = [{ id: "local-" + now, ...newComment }, ...commentsList];
+        lastCommentAt = Date.now();
+        textInp.value = "";
+        renderComments();
+        showToast("✓ कमेंट जोड़ दिया गया!");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Post Comment";
+      }
+    };
+
+    window.deleteComment = async function(id) {
+      if (!isAdminLoggedIn || !auth.currentUser || !id) return;
+      try {
+        await remove(ref(db, "comments/" + id));
+        showToast("✓ कमेंट हटा दिया गया");
+      } catch (err) {
+        alert("Delete Error: " + err.message);
+      }
+    };
+
+    onValue(commentsRef, (snap) => {
+      const val = snap.val();
+      if (val) {
+        commentsList = Object.keys(val)
+          .map(k => ({ id: k, ...val[k] }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } else {
+        commentsList = [];
+      }
+      renderComments();
+    });
+
+        getOrCreateUserId();
+    renderComments();
     window.setTheme(localStorage.getItem("ja_theme") || "dark");
     renderLogoBanners();
     renderCarousel();
